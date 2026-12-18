@@ -12,10 +12,11 @@ export async function GET(_req, { params }) {
   const report = job.report ? JSON.parse(job.report) : null;
   return Response.json({
     id: job.id, filename: job.filename, status: job.status, error: job.error,
-    report: report && { converted: report.converted.length, copied: report.copied.length, warnings: report.warnings, notes: report.notes || [], entry: report.entry },
+    report: report && { converted: report.converted.length, copied: report.copied.length, warnings: report.warnings, notes: report.notes || [], entry: report.entry, pageBg: report.pageBg || null },
     tree,
     unlocked: canDownload(job, owner),
     subscribed: owner ? hasActiveSubscription(owner) : false,
+    mine: !!owner && job.owner === owner,
   });
 }
 
@@ -28,4 +29,16 @@ export async function DELETE(_req, { params }) {
   db.prepare('DELETE FROM jobs WHERE id = ?').run(id);
   fs.rmSync(jobDir(id), { recursive: true, force: true });
   return Response.json({ ok: true });
+}
+
+// Owner renames a project: { name }.
+export async function PATCH(req, { params }) {
+  const { id } = await params;
+  const job = getJob(id);
+  if (!job || job.owner !== (await getOwner())) return Response.json({ error: 'Not found' }, { status: 404 });
+  const { name } = await req.json().catch(() => ({}));
+  const clean = String(name || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 80);
+  if (!clean) return Response.json({ error: 'Enter a name' }, { status: 400 });
+  db.prepare('UPDATE jobs SET filename = ? WHERE id = ?').run(clean, id);
+  return Response.json({ ok: true, name: clean });
 }

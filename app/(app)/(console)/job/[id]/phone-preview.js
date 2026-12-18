@@ -20,7 +20,7 @@ export default function PhonePreview({ id, rev }) {
 
   if (state.status !== 'ready') {
     return (
-      <div className="phone-cta">
+      <div className="phone-cta" id="phone">
         <div>
           <b>Try it on your phone</b>
           <p>Scan a QR code with Expo Go and run the converted app natively on iPhone or Android.</p>
@@ -33,7 +33,7 @@ export default function PhonePreview({ id, rev }) {
     );
   }
   return (
-    <div className="phone-qr">
+    <div className="phone-qr" id="phone">
       <div className="phone-qr-code" role="img" aria-label="QR code that opens the app in Expo Go" dangerouslySetInnerHTML={{ __html: state.qr }} />
       <div className="phone-qr-text">
         <b>Scan to open in Expo Go</b>

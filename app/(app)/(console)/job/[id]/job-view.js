@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import PlanButton from '@/app/plan-button';
 import EditPanel from './edit-panel';
 import PhonePreview from './phone-preview';
+import DevicePreview from './device-preview';
+import ProjectMenu from './project-menu';
 
 // What the pipeline does, shown step by step while a fresh upload converts.
 const STEPS = [
@@ -90,9 +92,15 @@ export default function JobView({ id, justPaid }) {
           <h1 className="job-title">{job.filename.replace(/\.zip$/i, '')}</h1>
           <div className="muted small">React → React Native (Expo)</div>
         </div>
-        {job.status === 'ready' && !walking && (job.unlocked
-          ? <a className="btn btn-primary btn-lg" href={`/api/jobs/${id}/download`}>↓ Download Expo project</a>
-          : <PlanButton plan="oneOff" jobId={id} className="btn btn-primary btn-lg">Unlock download · $49</PlanButton>)}
+        <div className="job-actions">
+          {job.status === 'ready' && !walking && (job.unlocked
+            ? <a className="btn btn-primary btn-lg" href={`/api/jobs/${id}/download`}>↓ Download Expo project</a>
+            : <PlanButton plan="oneOff" jobId={id} className="btn btn-primary btn-lg">Unlock download · $49</PlanButton>)}
+          {job.mine && job.status !== 'processing' && (
+            <ProjectMenu id={id} name={job.filename.replace(/\.zip$/i, '')} unlocked={job.unlocked}
+              onRename={n => setJob(j => ({ ...j, filename: n }))} />
+          )}
+        </div>
       </div>
 
       {justPaid && job.unlocked && <div className="toast">Payment received. Your project is unlocked.</div>}
@@ -127,9 +135,7 @@ export default function JobView({ id, justPaid }) {
         <div className="workspace">
           <div className="card">
             <div className="card-head"><b>Live preview</b><span className="label">react-native-web</span></div>
-            <div className="phone-stage"><div className="phone">
-              <iframe srcDoc={previewHtml ?? undefined} sandbox="allow-scripts" title="App preview" />
-            </div></div>
+            <DevicePreview html={previewHtml} background={job.report.pageBg || "#ffffff"} />
             <PhonePreview id={id} rev={rev} />
           </div>
 
