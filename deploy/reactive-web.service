@@ -7,8 +7,8 @@ Type=simple
 User=reactive
 WorkingDirectory=/srv/reactive
 EnvironmentFile=/srv/reactive/.env.production
-Environment=NODE_ENV=production PORT=3210
-ExecStart=/usr/bin/npm run start -- -p 3210
+Environment=NODE_ENV=production PORT=3210 PATH=/opt/node22/bin:/usr/bin:/bin
+ExecStart=/opt/node22/bin/npm run start -- -p 3210
 Restart=always
 RestartSec=3
 
