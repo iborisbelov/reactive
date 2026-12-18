@@ -40,7 +40,8 @@ async function check(dir) {
     projDir = fs.mkdtempSync(path.join(os.tmpdir(), 'reactive-check-'));
     fs.cpSync(path.resolve(dir), projDir, { recursive: true });
     const idx = fs.readFileSync(path.join(projDir, 'index.js'), 'utf8');
-    entry = idx.match(/import App from '\.\/(.+?)'/)[1];
+    const shell = fs.existsSync(path.join(projDir, 'Root.js')) ? fs.readFileSync(path.join(projDir, 'Root.js'), 'utf8') : idx;
+    entry = shell.match(/import App from '\.\/(.+?)'/)[1];
   }
   const entryFile = path.join(projDir, '__check_entry.jsx');
   fs.writeFileSync(entryFile, `import React from 'react';\nimport { renderToString } from 'react-dom/server';\nimport App from './${entry}';\nexport default () => renderToString(<App />);\n`);
