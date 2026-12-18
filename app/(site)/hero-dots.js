@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react';
 const GAP = 8;
 const RADIUS = 110;
 
-export default function HeroDots() {
+export default function HeroDots({ full = false }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -17,7 +17,7 @@ export default function HeroDots() {
     let dots = [], w = 0, h = 0, dpr = 1, raf = 0, mouse = { x: -9999, y: -9999 }, settled = false;
 
     // Opacity mask: strong on the left edge and along the bottom, fading toward the centre.
-    const alphaAt = (x, y) => Math.max(Math.max(0, 1 - x / (w * 0.3)) * (y > 100 ? 1 : 0), Math.max(0, (y - (h - 200)) / 200)) * 0.9;
+    const alphaAt = full ? () => 0.85 : (x, y) => Math.max(Math.max(0, 1 - x / (w * 0.3)) * (y > 100 ? 1 : 0), Math.max(0, (y - (h - 200)) / 200)) * 0.9;
 
     function layout() {
       const r = host.getBoundingClientRect();
@@ -73,7 +73,7 @@ export default function HeroDots() {
     host.addEventListener('pointermove', onMove);
     host.addEventListener('pointerleave', onLeave);
     return () => { cancelAnimationFrame(raf); ro.disconnect(); host.removeEventListener('pointermove', onMove); host.removeEventListener('pointerleave', onLeave); };
-  }, []);
+  }, [full]);
 
   return <canvas ref={ref} className="hero-dots" aria-hidden="true" />;
 }

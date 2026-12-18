@@ -1,4 +1,4 @@
-export const metadata = { title: 'Publish your converted app to the App Store and Google Play · reactive.to' };
+export const metadata = { title: 'Publish a converted React Native app to the App Store and Google Play', description: 'Step-by-step: accounts, app.json, EAS Build, store listing, ASO and submission for your converted Expo app.', alternates: { canonical: '/guides/publish' }, openGraph: { title: 'Publish a converted React Native app to the App Store and Google Play', description: 'Step-by-step: accounts, app.json, EAS Build, store listing, ASO and submission for your converted Expo app.', url: '/guides/publish' } };
 
 const Step = ({ n, title, children }) => (
   <section className="guide-step"><div className="guide-n">{String(n).padStart(2, '0')}</div><div><h2>{title}</h2>{children}</div></section>
@@ -61,13 +61,25 @@ eas build --platform all --profile production`}</code></pre>
           </ul>
         </Step>
 
-        <Step n={6} title="Submit">
+        <Step n={6} title="ASO: get found in the stores">
+          <ul>
+            <li><b>Title</b> (App Store 30 characters, Google Play 30): brand plus the main keyword, e.g. “Spendly: Expense Tracker”.</li>
+            <li><b>Subtitle</b> (App Store, 30) and <b>short description</b> (Google Play, 80): the benefit in plain words.</li>
+            <li><b>Keywords field</b> (App Store, 100 characters): comma-separated, no spaces, no words already in the title, singular forms.</li>
+            <li><b>Long description</b> (Google Play indexes it): repeat the 3–5 main keywords naturally in the first lines.</li>
+            <li><b>Screenshots</b>: the first two decide most installs; put a short caption on each that states a benefit.</li>
+            <li><b>Ratings</b>: ask for a review after a successful moment in the app (expo-store-review), never on first launch.</li>
+            <li><b>Localise</b> the listing for your top markets; each language gets its own keyword field.</li>
+          </ul>
+        </Step>
+
+        <Step n={7} title="Submit">
           <pre><code>{`eas submit --platform ios       # uploads to App Store Connect / TestFlight
 eas submit --platform android   # uploads to Google Play (internal track first)`}</code></pre>
           <p>Test through TestFlight and Play internal testing, then send the release for review. Apple usually reviews within 1–3 days. Google's first review can take up to a week.</p>
         </Step>
 
-        <Step n={7} title="Avoid the common rejections">
+        <Step n={8} title="Avoid the common rejections">
           <ul>
             <li><b>Apple 4.2 Minimum functionality</b>: an app that is just a website in a wrapper gets rejected. Converted apps are native, but make sure every screen works offline-first and nothing opens a browser for core features.</li>
             <li><b>Broken links or placeholder content</b>: remove sample data and “Built with React” footers.</li>

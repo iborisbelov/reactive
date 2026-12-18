@@ -1,6 +1,6 @@
 import JobView from './job-view';
 
-export const metadata = { title: 'Your conversion · reactive.to' };
+export const metadata = { title: 'Your conversion' };
 
 export default async function JobPage({ params, searchParams }) {
   const { id } = await params;

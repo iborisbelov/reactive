@@ -1,5 +1,5 @@
 import LegalPage, { LEGAL } from '../legal';
-export const metadata = { title: 'Refund Policy · reactive.to' };
+export const metadata = { title: 'Refund Policy', description: 'Refunds for single project unlocks and Pro subscriptions on Reactive.', alternates: { canonical: '/refunds' }, openGraph: { title: 'Refund Policy', description: 'Refunds for single project unlocks and Pro subscriptions on Reactive.', url: '/refunds' } };
 
 export default function Refunds() {
   return (

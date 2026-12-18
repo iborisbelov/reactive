@@ -6,7 +6,7 @@ import { balance } from '@/lib/credits.mjs';
 import Uploader from '@/app/uploader';
 import { ProjectRow } from '../settings/account-client';
 
-export const metadata = { title: 'Projects · Reactive' };
+export const metadata = { title: 'Projects' };
 const fmtDate = s => new Date(s).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 
 export default async function Dashboard({ searchParams }) {

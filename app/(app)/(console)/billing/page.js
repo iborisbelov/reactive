@@ -6,7 +6,7 @@ import { balance, CREDITS } from '@/lib/credits.mjs';
 import PlanButton from '@/app/plan-button';
 import { ManageButton } from '../settings/account-client';
 
-export const metadata = { title: 'Billing · Reactive' };
+export const metadata = { title: 'Billing' };
 const fmtDate = s => new Date(s * 1000).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
 export default async function Billing({ searchParams }) {

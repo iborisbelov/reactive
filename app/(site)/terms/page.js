@@ -1,5 +1,5 @@
 import LegalPage, { LEGAL } from '../legal';
-export const metadata = { title: 'Terms of Service · reactive.to' };
+export const metadata = { title: 'Terms of Service', description: 'The terms for using Reactive, the React to React Native converter by 612 Agency Inc.', alternates: { canonical: '/terms' }, openGraph: { title: 'Terms of Service', description: 'The terms for using Reactive, the React to React Native converter by 612 Agency Inc.', url: '/terms' } };
 
 export default function Terms() {
   return (

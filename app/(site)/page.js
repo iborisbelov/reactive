@@ -3,6 +3,7 @@ import ProPlan from './pro-plan';
 import DemoWindow from './demo-window';
 import Hero from './hero';
 import { PRICES } from '@/lib/web/stripe.mjs';
+import { SITE, NAME, DESCRIPTION, ORG, FAQ } from '@/lib/web/seo.mjs';
 
 const MAPPINGS = [
   ['<div>, <section>, <li>…', '<View>'],
@@ -13,6 +14,32 @@ const MAPPINGS = [
   ['className + .css', 'StyleSheet.create()'],
   ['ReactDOM.createRoot', 'registerRootComponent (Expo)'],
 ];
+
+// Structured data for search and answer engines: organization, the product with its prices, FAQ and how-to.
+const JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${SITE}#org`, name: NAME, legalName: ORG.name, url: SITE, logo: `${SITE}/icon.svg`, email: ORG.email,
+      address: { '@type': 'PostalAddress', streetAddress: ORG.street, addressLocality: ORG.city, addressRegion: ORG.region, addressCountry: ORG.country } },
+    { '@type': 'WebSite', '@id': `${SITE}#site`, url: SITE, name: NAME, publisher: { '@id': `${SITE}#org` } },
+    { '@type': 'SoftwareApplication', name: `${NAME} — React to React Native converter`, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web',
+      url: SITE, description: DESCRIPTION, publisher: { '@id': `${SITE}#org` },
+      offers: [
+        { '@type': 'Offer', name: 'Preview', price: '0', priceCurrency: 'USD' },
+        { '@type': 'Offer', name: 'Single project', price: '29', priceCurrency: 'USD' },
+        { '@type': 'Offer', name: 'Pro monthly', price: '36', priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: '36', priceCurrency: 'USD', unitCode: 'MON' } },
+        { '@type': 'Offer', name: 'Pro yearly', price: '297', priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: '297', priceCurrency: 'USD', unitCode: 'ANN' } },
+      ] },
+    { '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    { '@type': 'HowTo', name: 'How to convert a React app to React Native', totalTime: 'PT1M',
+      step: [
+        { '@type': 'HowToStep', name: 'Upload', text: 'Upload a .zip of your React project or paste a public GitHub link.' },
+        { '@type': 'HowToStep', name: 'Convert', text: 'Reactive rewrites JSX, events and CSS into React Native components and StyleSheet.' },
+        { '@type': 'HowToStep', name: 'Preview and edit', text: 'Try the converted app in the browser and change it with the AI editor.' },
+        { '@type': 'HowToStep', name: 'Download', text: 'Download the Expo project and run npx expo start, or build it for the stores with EAS.' },
+      ] },
+  ],
+};
 
 const STEPS = [
   ['Upload', 'Drop a .zip of a Create React App or Vite project. Leave node_modules out.',
@@ -53,6 +80,7 @@ export default async function Home({ searchParams }) {
   const { subscribed } = await searchParams;
   return (
     <main className="home">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }} />
       <Hero />
 
       <section className="container section" id="demo">
@@ -149,12 +177,7 @@ export default async function Home({ searchParams }) {
           </div>
         </div>
         <div className="faq">
-          {[
-            ['Which projects are supported?', 'Function and class components written in JS/TS with plain CSS files: Create React App, Vite and similar setups. Routing (react-router), CSS-in-JS and UI kits are flagged in the report for manual migration.'],
-            ['Is my code executed on your servers?', 'No. We only parse and bundle it. The preview runs in your browser inside a sandboxed iframe that can\'t access your session.'],
-            ['What do I get after paying?', 'A .zip with an Expo project: index.js, app.json, package.json and your converted components. Run npm install && npx expo start.'],
-            ['Is the conversion perfect?', 'It handles the mechanical 80%: markup, events, styles and the entry point. Anything it can\'t map safely goes into CONVERSION_REPORT.md, so you know what to finish by hand.'],
-          ].map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+          {FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
         </div>
       </section>
 

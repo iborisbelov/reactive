@@ -1,5 +1,5 @@
 import LegalPage, { LEGAL } from '../legal';
-export const metadata = { title: 'Privacy Policy · reactive.to' };
+export const metadata = { title: 'Privacy Policy', description: 'How Reactive collects, uses and protects your data, projects and payment information.', alternates: { canonical: '/privacy' }, openGraph: { title: 'Privacy Policy', description: 'How Reactive collects, uses and protects your data, projects and payment information.', url: '/privacy' } };
 
 export default function Privacy() {
   return (

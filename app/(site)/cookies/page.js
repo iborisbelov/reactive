@@ -1,5 +1,5 @@
 import LegalPage from '../legal';
-export const metadata = { title: 'Cookie Policy · reactive.to' };
+export const metadata = { title: 'Cookie Policy', description: 'The only cookies Reactive uses: strictly necessary ones.', alternates: { canonical: '/cookies' }, openGraph: { title: 'Cookie Policy', description: 'The only cookies Reactive uses: strictly necessary ones.', url: '/cookies' } };
 
 export default function Cookies() {
   return (

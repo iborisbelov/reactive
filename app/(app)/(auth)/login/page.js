@@ -6,7 +6,7 @@ import { siteUrl } from '@/lib/web/urls.mjs';
 import { LoginForm } from '../../(console)/settings/account-client';
 import GoogleButton from '../../google-button';
 
-export const metadata = { title: 'Sign in · reactive.to' };
+export const metadata = { title: 'Sign in' };
 
 const ERRORS = {
   link: 'That link has expired or was already used. Request a new one.',

@@ -30,7 +30,7 @@ export default async function SiteLayout({ children }) {
         <div className="container footer-inner">
           <Wordmark small />
           <nav className="footer-links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/guides/publish">Publish guide</a><a href="/refunds">Refunds</a><a href="/cookies">Cookies</a><a href="mailto:support@reactive.to">Support</a></nav>
-          <span className="label">© {new Date().getFullYear()} 612 Agency Inc. / reactive.to</span>
+          <span className="label">© {new Date().getFullYear()} Reactive</span>
         </div>
       </footer>
     </>

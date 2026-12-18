@@ -5,7 +5,7 @@ import { googleConfigured } from '@/lib/web/google.mjs';
 import { NameForm, EmailsToggle, SignOutAll, DeleteAccount } from './account-client';
 import { redirect } from 'next/navigation';
 
-export const metadata = { title: 'Settings · Reactive' };
+export const metadata = { title: 'Settings' };
 
 const fmtDate = s => new Date(s).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
