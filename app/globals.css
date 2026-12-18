@@ -619,3 +619,4 @@ code, pre { font-family: var(--mono); }
   .home-title { font-size: 30px; white-space: normal; }
   .project-card-del { opacity: 1; }
 }
+.side-photo { object-fit: cover; background: var(--panel); }

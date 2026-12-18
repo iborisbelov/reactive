@@ -30,7 +30,9 @@ export default async function ConsoleLayout({ children }) {
         <a href="/dashboard" className="side-logo"><Wordmark small /></a>
         <SideNav recent={recent} />
         <div className="side-bottom">
-          <div className="side-avatar" aria-hidden="true">{name.trim()[0].toUpperCase()}</div>
+          {user.picture
+            ? <img className="side-avatar side-photo" src={user.picture} alt="" referrerPolicy="no-referrer" width="32" height="32" />
+            : <div className="side-avatar" aria-hidden="true">{name.trim()[0].toUpperCase()}</div>}
           <div className="side-who">
             <span className="side-user" title={user.email}>{name}</span>
             <span className="side-meta">{pro ? 'Pro' : 'Free'} · {balance(owner)} credits</span>
