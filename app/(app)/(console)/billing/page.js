@@ -33,7 +33,7 @@ export default async function Billing({ searchParams }) {
           </>
         ) : (
           <>
-            <p className="account-line">Pro unlocks every project you convert and adds {CREDITS.proMonthly} AI edit credits each month. Or unlock a single project for $29 on its page.</p>
+            <p className="account-line">Pro unlocks every project you convert and adds {CREDITS.proMonthly} AI edit credits each month. Or unlock a single project for $49 on its page.</p>
             <div className="btn-row">
               <PlanButton plan="pro" className="btn btn-primary">Pro · $36/month</PlanButton>
               <PlanButton plan="proYearly" className="btn btn-outline">$297/year · save 31%</PlanButton>

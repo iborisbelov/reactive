@@ -752,3 +752,4 @@ code, pre { font-family: var(--mono); }
   .tabbar .tab-new:active { background: var(--violet-pressed); }
   .tabbar .tab-new svg { width: 24px; height: 24px; }
 }
+.plan-hint { margin-top: 8px; font: 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--violet); }

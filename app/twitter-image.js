@@ -20,7 +20,7 @@ export default function Image() {
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ fontSize: 84, lineHeight: 1.05, letterSpacing: -3, color: '#171818' }}>React apps to</div>
           <div style={{ fontSize: 84, lineHeight: 1.05, letterSpacing: -3, color: '#171818' }}>React Native, in seconds.</div>
-          <div style={{ fontSize: 30, color: '#6c7075', marginTop: 24 }}>Free preview · AI editor · Expo project from $29</div>
+          <div style={{ fontSize: 30, color: '#6c7075', marginTop: 24 }}>Free preview · AI editor · Expo project from $36/mo</div>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 20, letterSpacing: 3, color: '#6c7075' }}>
           <span>INPUT / REACT</span><span>OUTPUT / REACT NATIVE</span>

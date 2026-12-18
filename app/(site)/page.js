@@ -26,7 +26,7 @@ const JSON_LD = {
       url: SITE, description: DESCRIPTION, publisher: { '@id': `${SITE}#org` },
       offers: [
         { '@type': 'Offer', name: 'Preview', price: '0', priceCurrency: 'USD' },
-        { '@type': 'Offer', name: 'Single project', price: '29', priceCurrency: 'USD' },
+        { '@type': 'Offer', name: 'Single project', price: '49', priceCurrency: 'USD' },
         { '@type': 'Offer', name: 'Pro monthly', price: '36', priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: '36', priceCurrency: 'USD', unitCode: 'MON' } },
         { '@type': 'Offer', name: 'Pro yearly', price: '297', priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: '297', priceCurrency: 'USD', unitCode: 'ANN' } },
       ] },
@@ -162,6 +162,7 @@ export default async function Home({ searchParams }) {
             <div className="plan-name">{PRICES.oneOff.label}</div>
             <div className="plan-price">{PRICES.oneOff.display}</div>
             <div className="muted small">One-time, per project</div>
+            <div className="plan-hint">Or Pro: $36 for every project, cancel anytime</div>
             <ul><li>Full source code</li><li>Expo project .zip</li><li>Yours forever</li></ul>
             <a href="#upload" className="btn btn-primary btn-block">Upload, then unlock</a>
           </div>

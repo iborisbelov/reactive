@@ -16,7 +16,7 @@ Reactive converts React web apps into React Native (Expo) apps with deterministi
 
 ## Pricing (USD)
 - Preview: free.
-- Single project download: $29 one-time.
+- Single project download: $49 one-time.
 - Pro: $36/month or $297/year: every project unlocked, 150 AI edit credits per month.
 
 ## Key pages

@@ -5,7 +5,7 @@ export default function Refunds() {
   return (
     <LegalPage eyebrow="Legal" title="Refund Policy">
       <p>The free preview lets you see the converted app before you pay. If a purchase still doesn't work for you, here is how refunds work.</p>
-      <h2>Single project ($29)</h2>
+      <h2>Single project ($49)</h2>
       <p>If the downloaded project doesn't build or is substantially different from the preview, write to {LEGAL.email} within 14 days of purchase with the project link. We'll try to fix it, and refund you in full if we can't.</p>
       <h2>Pro subscription</h2>
       <ul>

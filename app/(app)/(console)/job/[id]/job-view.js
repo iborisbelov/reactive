@@ -91,7 +91,7 @@ export default function JobView({ id, justPaid }) {
         </div>
         {job.status === 'ready' && !walking && (job.unlocked
           ? <a className="btn btn-primary btn-lg" href={`/api/jobs/${id}/download`}>↓ Download Expo project</a>
-          : <PlanButton plan="oneOff" jobId={id} className="btn btn-primary btn-lg">Unlock download · $29</PlanButton>)}
+          : <PlanButton plan="oneOff" jobId={id} className="btn btn-primary btn-lg">Unlock download · $49</PlanButton>)}
       </div>
 
       {justPaid && job.unlocked && <div className="toast">Payment received. Your project is unlocked.</div>}
@@ -161,7 +161,7 @@ export default function JobView({ id, justPaid }) {
                       <div className="locked">
                         <b>{code.totalLines - 12} more lines</b>
                         <div className="muted small" style={{ margin: '4px 0 14px' }}>Unlock to see and download the full project.</div>
-                        <PlanButton plan="oneOff" jobId={id} className="btn btn-primary">Unlock for $29</PlanButton>
+                        <PlanButton plan="oneOff" jobId={id} className="btn btn-primary">Unlock for $49</PlanButton>
                       </div>
                     )}
                   </div>
