@@ -16,10 +16,11 @@ export default async function Dashboard({ searchParams }) {
   const jobs = listJobs(owner);
   const pro = hasActiveSubscription(owner);
   const first = user.name ? user.name.split(' ')[0] : '';
+  const title = `What are we converting ${jobs.length ? 'next' : 'today'}${first ? `, ${first}` : ''}?`;
   return (
     <div className="home">
       {welcome && <div className="toast">Signed in as {user.email}.</div>}
-      <h1 className="home-title">{jobs.length ? `What are we converting next${first ? `, ${first}` : ''}?` : `What are we converting today${first ? `, ${first}` : ''}?`}</h1>
+      <h1 className="home-title" style={{ '--len': title.length }}>{title}</h1>
       <Composer />
       <div className="home-chips">
         <a href="https://reactive.to/guides/publish">Publish to App Store &amp; Google Play</a>
