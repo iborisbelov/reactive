@@ -6,12 +6,13 @@ import Circuit from './circuit';
 export default function Hero() {
   return (
     <section className="hero">
-      <HeroDots />
+      <HeroDots full />
       <div className="pix drift-a" style={{ left: '6%', bottom: 120, width: 56, height: 40 }} aria-hidden="true" />
       <div className="pix drift-b" style={{ left: '14%', bottom: 64, width: 40, height: 32 }} aria-hidden="true" />
       <div className="pix drift-b" style={{ right: '9%', bottom: 150, width: 48, height: 32 }} aria-hidden="true" />
       <div className="pix drift-a" style={{ right: '4%', bottom: 72, width: 64, height: 40 }} aria-hidden="true" />
-      <Circuit />
+      <Circuit className="circuit hero-circuit" lite />
+      <Circuit className="circuit hero-circuit hero-circuit-left" lite />
 
       <div className="container hero-inner">
         <h1 className="display">#1 AI Converter<br />React apps to React Native</h1>

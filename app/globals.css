@@ -537,3 +537,5 @@ code, pre { font-family: var(--mono); }
 .guide-step h2 { margin-top: 0 !important; }
 .guide-n { font: 13px var(--mono); color: var(--violet); padding-top: 6px; }
 .guide pre { background: var(--ink); color: #e6edf7; padding: 16px 18px; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+.hero-circuit { width: 30%; opacity: .85; }
+.hero-circuit-left { right: auto; left: 0; transform: scaleX(-1); }
