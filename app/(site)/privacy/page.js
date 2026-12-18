@@ -18,8 +18,10 @@ export default function Privacy() {
       <ul>
         <li><b>Stripe</b>: payments and subscriptions.</li>
         <li><b>Google</b>: sign-in, only if you choose “Continue with Google”.</li>
-        <li><b>Resend</b>: delivery of sign-in emails.</li>
+        <li><b>Namecheap</b>: email hosting and delivery of sign-in emails.</li>
+        <li><b>Groq</b>: runs the AI editor. When you ask for a change, the relevant converted files and your instruction are sent to Groq to generate the edit; Groq does not use them to train models.</li>
         <li><b>Hostinger</b>: servers and storage.</li>
+        <li><b>Expo (Snack)</b>: only when you choose “Show QR code” for the phone preview. We upload a compiled, minified bundle of the converted app and its images to Expo Snack so Expo Go can run it. Anyone with that link can open the preview; anonymous Snacks stop loading after 30 days. Your original upload is never sent.</li>
       </ul>
       <p>Some processors are outside your country; transfers rely on standard contractual clauses or equivalent safeguards. We do not sell personal data and do not use your code to train AI models.</p>
       <h2>How long we keep it</h2>

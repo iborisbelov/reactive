@@ -753,3 +753,23 @@ code, pre { font-family: var(--mono); }
   .tabbar .tab-new svg { width: 24px; height: 24px; }
 }
 .plan-hint { margin-top: 8px; font: 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--violet); }
+/* phone preview (Expo Go QR) */
+.phone-cta { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: center; padding: 16px 20px; border-top: 1px solid var(--rule); }
+.phone-cta b, .phone-qr-text > b { font-weight: 400; font-size: 16px; }
+.phone-cta p { margin: 4px 0 0; color: var(--muted-text); font-size: 14px; }
+.phone-cta .error { grid-column: 1 / -1; margin: 0; }
+.phone-qr { display: grid; grid-template-columns: 152px 1fr; gap: 20px; align-items: start; padding: 20px; border-top: 1px solid var(--rule); }
+.phone-qr-code { background: #fff; padding: 10px; border: 1px solid var(--rule); }
+.phone-qr-code svg { display: block; width: 100%; height: auto; }
+.phone-qr-text ol { margin: 8px 0 12px; padding-left: 18px; font-size: 14px; color: var(--muted-text); }
+.phone-qr-text ol li + li { margin-top: 4px; }
+.phone-qr-text a:not(.btn) { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.phone-qr-text .muted { margin: 12px 0 0; }
+.phone-qr-open { display: none; }
+@media (max-width: 860px) {
+  .phone-cta { grid-template-columns: 1fr; }
+  .phone-qr { grid-template-columns: 1fr; }
+  .phone-qr-code { display: none; }
+  .phone-qr-open { display: inline-flex; }
+}
+.edit-panel .btn, .side .card .btn { max-width: 100%; white-space: normal; height: auto; min-height: 48px; padding-top: 10px; padding-bottom: 10px; text-align: center; }

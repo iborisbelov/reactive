@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import PlanButton from '@/app/plan-button';
 import EditPanel from './edit-panel';
+import PhonePreview from './phone-preview';
 
 // What the pipeline does, shown step by step while a fresh upload converts.
 const STEPS = [
@@ -129,6 +130,7 @@ export default function JobView({ id, justPaid }) {
             <div className="phone-stage"><div className="phone">
               <iframe srcDoc={previewHtml ?? undefined} sandbox="allow-scripts" title="App preview" />
             </div></div>
+            <PhonePreview id={id} rev={rev} />
           </div>
 
           <div className="side">
