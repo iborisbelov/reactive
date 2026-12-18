@@ -1,4 +1,5 @@
 'use client';
+import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
 const I = {
@@ -28,6 +29,26 @@ export default function SideNav({ recent = [] }) {
           </a>
         ))}
       </div>}
+    </nav>
+  );
+}
+
+// Phones: bottom tab bar, New conversion as the raised violet button in the middle.
+const TABS = [['/dashboard', 'Projects', I.grid], ['/billing', 'Billing', I.card], null, ['/settings', 'Settings', I.user], ['https://reactive.to/guides/publish', 'Publish', I.store]];
+export function TabBar() {
+  const path = usePathname();
+  useEffect(() => { // close the account menu on an outside click or Escape
+    const close = e => document.querySelectorAll('details.side-account[open]').forEach(d => { if (e.type === 'keydown' ? e.key === 'Escape' : !d.contains(e.target)) d.open = false; });
+    document.addEventListener('click', close); document.addEventListener('keydown', close);
+    return () => { document.removeEventListener('click', close); document.removeEventListener('keydown', close); };
+  }, []);
+  return (
+    <nav className="tabbar" aria-label="Main">
+      {TABS.map((t, i) => t ? (
+        <a key={t[0]} href={t[0]} className={t[0] === path || (t[0] === '/dashboard' && path.startsWith('/job/')) ? 'on' : ''}><Icon d={t[2]} /><span>{t[1]}</span></a>
+      ) : (
+        <a key="new" href="/dashboard#new" className="tab-new" aria-label="New conversion"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></a>
+      ))}
     </nav>
   );
 }

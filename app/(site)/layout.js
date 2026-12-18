@@ -21,7 +21,7 @@ export default async function SiteLayout({ children }) {
               <a href="/#faq">FAQ</a>
             </div>
             <a className="nav-account" href={`${appUrl()}${user ? '/dashboard' : '/login'}`}>{user ? 'Dashboard' : 'Sign in'}</a>
-            <a href="/#upload" className="btn btn-primary btn-sm">Convert a project</a>
+            <a href="/#upload" className="btn btn-primary btn-sm">Convert<span className="hide-sm"> a project</span></a>
           </div>
         </div>
       </nav>

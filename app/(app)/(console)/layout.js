@@ -4,7 +4,7 @@ import { ensureGrants, balance, CREDITS } from '@/lib/credits.mjs';
 import { hasActiveSubscription } from '@/lib/db.mjs';
 import { siteUrl } from '@/lib/web/urls.mjs';
 import Wordmark from '@/app/wordmark';
-import SideNav from './side-nav';
+import SideNav, { TabBar } from './side-nav';
 
 
 // App shell in the "Assistant" layout: a quiet sidebar with recent projects like a chat history; the
@@ -37,26 +37,28 @@ export default async function ConsoleLayout({ children }) {
           {pro ? <a className="btn btn-outline btn-sm btn-block" href="/billing">Pro · manage plan</a>
             : <a className="btn btn-primary btn-sm btn-block" href="/billing">Upgrade to Pro</a>}
         </div>
-        <div className="side-account">
-          {user.picture
-            ? <img className="side-avatar side-photo" src={user.picture} alt="" referrerPolicy="no-referrer" width="32" height="32" />
-            : <div className="side-avatar" aria-hidden="true">{name.trim()[0].toUpperCase()}</div>}
-          <div className="side-who">
-            <span className="side-user">{user.name || user.email.split('@')[0]}</span>
-            <span className="side-email" title={user.email}>{user.email}</span>
+        <details className="side-account">
+          <summary aria-label={`Account menu for ${user.email}`}>
+            {user.picture
+              ? <img className="side-avatar side-photo" src={user.picture} alt="" referrerPolicy="no-referrer" width="32" height="32" />
+              : <span className="side-avatar" aria-hidden="true">{name.trim()[0].toUpperCase()}</span>}
+            <span className="side-who">
+              <span className="side-user">{user.name || user.email.split('@')[0]}</span>
+              <span className="side-email">{user.email}</span>
+            </span>
+            <svg className="side-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 15l5-5 5 5" /></svg>
+          </summary>
+          <div className="side-menu-pop">
+            <div className="side-menu-head">{user.email}<span>{pro ? 'Pro' : 'Free'} · {credits} credits</span></div>
+            <a href="/settings">Settings</a>
+            <a href="/billing">{pro ? 'Billing' : 'Upgrade to Pro'}</a>
+            <a href="mailto:support@reactive.to">Support</a>
+            <form action="/api/auth/logout" method="post"><button type="submit">Sign out</button></form>
           </div>
-          <details className="side-menu">
-            <summary aria-label="Account menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg></summary>
-            <div className="side-menu-pop">
-              <a href="/settings">Settings</a>
-              <a href="/billing">Billing</a>
-              <a href="mailto:support@reactive.to">Support</a>
-              <form action="/api/auth/logout" method="post"><button type="submit">Sign out</button></form>
-            </div>
-          </details>
-        </div>
+        </details>
       </aside>
       <main className="console-main">{children}</main>
+      <TabBar />
     </div>
   );
 }
