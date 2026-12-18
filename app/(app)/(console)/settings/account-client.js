@@ -144,3 +144,28 @@ export function DeleteAccount({ email, hasSubscription }) {
     </form>
   );
 }
+
+const STATUS = { ready: 'Ready', queued: 'Queued', processing: 'Converting', failed: 'Failed' };
+export function ProjectCard({ job }) {
+  const [gone, setGone] = useState(false);
+  const [error, setError] = useState('');
+  if (gone) return null;
+  async function remove() {
+    if (!window.confirm(`Delete ${job.filename}? Its files and preview are removed for good.`)) return;
+    const r = await json(`/api/jobs/${job.id}`, 'DELETE');
+    if (r.ok) setGone(true); else setError(r.data.error || 'Could not delete');
+  }
+  const state = job.status === 'ready' ? (job.unlocked ? 'Unlocked' : 'Preview') : (STATUS[job.status] || job.status);
+  return (
+    <li className="project-card">
+      <a href={`/job/${job.id}`} className="project-card-link">
+        <span className="project-card-name">{job.filename.replace(/\.zip$/i, '')}</span>
+        <span className="project-card-meta"><span className={`dot ${job.status}`} aria-hidden="true" />{state} · {job.date}</span>
+      </a>
+      <button type="button" className="project-card-del" onClick={remove} aria-label={`Delete ${job.filename}`}>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>
+      </button>
+      {error && <span className="error">{error}</span>}
+    </li>
+  );
+}
