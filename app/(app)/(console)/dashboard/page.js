@@ -18,7 +18,7 @@ export default async function Dashboard({ searchParams }) {
   const first = user.name ? user.name.split(' ')[0] : '';
   const title = `What are we converting ${jobs.length ? 'next' : 'today'}${first ? `, ${first}` : ''}?`;
   return (
-    <div className="home">
+    <div className="app-home">
       {welcome && <div className="toast">Signed in as {user.email}.</div>}
       <h1 className="home-title" style={{ '--len': title.length }}>{title}</h1>
       <Composer />

@@ -564,8 +564,8 @@ code, pre { font-family: var(--mono); }
 .console .tab { white-space: nowrap; }
 
 /* dashboard (prompt-first) */
-.home { max-width: 780px; margin: 0 auto; padding: 12vh 32px 64px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
-.home .toast { align-self: stretch; }
+.app-home { max-width: 780px; margin: 0 auto; padding: 12vh 32px 64px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.app-home .toast { align-self: stretch; }
 .home-title { margin: 0; font-size: clamp(30px, 3.2vw, 44px); white-space: nowrap; font-weight: 400; letter-spacing: -.04em; line-height: 1.1; text-align: center; }
 .composer { width: 100%; padding: 18px 18px 14px; background: var(--white); border: 1px solid var(--rule); display: flex; flex-direction: column; gap: 12px; transition: border-color .2s var(--ease); }
 .composer:focus-within { border-color: var(--ink); }
@@ -615,7 +615,7 @@ code, pre { font-family: var(--mono); }
   .console .side-nav { flex: none; overflow: visible; }
   .side-recent, .side-meta, .side-out { display: none; }
   .console .side-bottom { display: flex; margin: 0 0 0 auto; padding: 0; }
-  .home { padding: 40px 16px 48px; }
+  .app-home { padding: 40px 16px 48px; }
   .home-title { font-size: 30px; white-space: normal; }
   .project-card-del { opacity: 1; }
 }
@@ -669,7 +669,7 @@ code, pre { font-family: var(--mono); }
   .console .btn-row { flex-direction: column; }
   .console .stat span { font-size: 10px; letter-spacing: .06em; }
   .console .methods li { gap: 12px; }
-  .home { gap: 20px; }
+  .app-home { gap: 20px; }
   .composer textarea { font-size: 16px; }
   .composer-chip { display: none; }
   .home-chips { gap: 12px 20px; }
