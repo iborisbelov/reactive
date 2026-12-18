@@ -58,8 +58,8 @@ export default function Composer() {
         </button>
         <span className="composer-chip">.zip up to 20 MB · public GitHub repos</span>
         <span className="composer-grow" />
-        <button type="submit" className="send-btn" aria-label="Convert" disabled={!ready}>
-          {busy ? <span className="spinner" aria-hidden="true" /> : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>}
+        <button type="submit" className="send-btn" disabled={!ready}>
+          {busy ? <><span className="spinner" aria-hidden="true" />Converting…</> : <>Convert <span aria-hidden="true">→</span></>}
         </button>
       </div>
       <input ref={input} type="file" accept=".zip" hidden onChange={e => pick(e.target.files?.[0])} />
