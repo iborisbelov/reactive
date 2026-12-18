@@ -8,6 +8,18 @@ export default function Uploader() {
   const [drag, setDrag] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [repo, setRepo] = useState('');
+
+  async function importRepo(e) {
+    e.preventDefault();
+    setError(''); setBusy(true);
+    try {
+      const res = await fetch('/api/jobs/import', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: repo }) });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Import failed');
+      window.location.assign(`/job/${data.id}`);
+    } catch (err) { setError(err.message); setBusy(false); }
+  }
 
   async function upload(file) {
     if (!file) return;
@@ -20,7 +32,7 @@ export default function Uploader() {
       const res = await fetch('/api/jobs', { method: 'POST', body: fd });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Upload failed');
-      router.push(`/job/${data.id}`);
+      window.location.assign(`/job/${data.id}`); // may hop to app.reactive.to
     } catch (e) {
       setError(e.message);
       setBusy(false);
@@ -47,6 +59,12 @@ export default function Uploader() {
           <input ref={input} type="file" accept=".zip" hidden onChange={e => upload(e.target.files?.[0])} />
         </div>
         {error && <div className="error">{error}</div>}
+        <div className="or"><span>or import from GitHub</span></div>
+        <form className="repo-form" onSubmit={importRepo}>
+          <input type="url" value={repo} onChange={e => setRepo(e.target.value)} placeholder="https://github.com/you/your-app" aria-label="GitHub repository URL" disabled={busy} />
+          <button className="btn btn-primary" type="submit" disabled={busy || !repo.trim()}>{busy ? '…' : 'Import'}</button>
+        </form>
+        <div className="muted small repo-hint">Public repos. Lovable, Bolt and v0 projects: push to GitHub first. Folder links (…/tree/main/web) work too.</div>
         <div className="steps-mini">
           <div><b>1 · Upload</b>source .zip</div>
           <div><b>2 · Convert</b>~10 seconds</div>

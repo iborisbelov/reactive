@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
-import PlanButton from '../../plan-button';
+import PlanButton from '@/app/plan-button';
+import EditPanel from './edit-panel';
 
 // What the pipeline does, shown step by step while a fresh upload converts.
 const STEPS = [
@@ -21,10 +22,11 @@ const STATUS = {
 
 export default function JobView({ id, justPaid }) {
   const [job, setJob] = useState(null);
-  const [tab, setTab] = useState('code');
+  const [tab, setTab] = useState('edit');
   const [file, setFile] = useState(null);
   const [code, setCode] = useState(null);
   const [previewHtml, setPreviewHtml] = useState(null);
+  const [rev, setRev] = useState(0); // bumps after an AI edit or undo: reload preview, tree and code
   const [step, setStep] = useState(-1); // -1: no walkthrough (job was already done when the page opened)
 
   // Start the walkthrough only for a job that is still converting when the page opens.
@@ -44,9 +46,9 @@ export default function JobView({ id, justPaid }) {
   useEffect(() => {
     if (job?.status !== 'ready') return;
     let alive = true;
-    fetch(`/api/jobs/${id}/preview`).then(r => (r.ok ? r.text() : null)).then(h => { if (alive) setPreviewHtml(h); });
+    fetch(`/api/jobs/${id}/preview?r=${rev}`, { cache: 'no-store' }).then(r => (r.ok ? r.text() : null)).then(h => { if (alive) setPreviewHtml(h); });
     return () => { alive = false; };
-  }, [id, job?.status]);
+  }, [id, job?.status, rev]);
 
   useEffect(() => {
     let timer, alive = true;
@@ -59,7 +61,7 @@ export default function JobView({ id, justPaid }) {
     };
     load();
     return () => { alive = false; clearTimeout(timer); };
-  }, [id]);
+  }, [id, rev]);
 
   useEffect(() => {
     if (job?.status === 'ready' && !file) setFile(job.tree.find(p => p === job.report?.entry) || job.tree[0]);
@@ -68,8 +70,8 @@ export default function JobView({ id, justPaid }) {
   useEffect(() => {
     if (!file) return;
     setCode(null);
-    fetch(`/api/jobs/${id}/file?path=${encodeURIComponent(file)}`).then(r => r.json()).then(setCode);
-  }, [id, file, job?.unlocked]);
+    fetch(`/api/jobs/${id}/file?path=${encodeURIComponent(file)}`, { cache: 'no-store' }).then(r => r.json()).then(setCode);
+  }, [id, file, job?.unlocked, rev]);
 
   if (!job) return <div className="processing"><div className="spinner" /></div>;
   if (job.error === 'Not found') return <div className="processing"><h2>Project not found</h2><a className="btn btn-secondary" href="/">Upload a project</a></div>;
@@ -89,7 +91,7 @@ export default function JobView({ id, justPaid }) {
         </div>
         {job.status === 'ready' && !walking && (job.unlocked
           ? <a className="btn btn-primary btn-lg" href={`/api/jobs/${id}/download`}>↓ Download Expo project</a>
-          : <PlanButton plan="oneOff" jobId={id} className="btn btn-primary btn-lg">Unlock download · $9</PlanButton>)}
+          : <PlanButton plan="oneOff" jobId={id} className="btn btn-primary btn-lg">Unlock download · $29</PlanButton>)}
       </div>
 
       {justPaid && job.unlocked && <div className="toast">Payment received. Your project is unlocked.</div>}
@@ -139,13 +141,16 @@ export default function JobView({ id, justPaid }) {
             <div className="card">
               <div className="card-head">
                 <div className="tabs">
+                  <button className={`tab${tab === 'edit' ? ' active' : ''}`} onClick={() => setTab('edit')}>AI edit</button>
                   <button className={`tab${tab === 'code' ? ' active' : ''}`} onClick={() => setTab('code')}>Code</button>
                   <button className={`tab${tab === 'report' ? ' active' : ''}`} onClick={() => setTab('report')}>Report</button>
                 </div>
                 <span className="muted small">{job.unlocked ? 'Full access' : 'Preview: first 12 lines'}</span>
               </div>
 
-              {tab === 'code' ? (
+              {tab === 'edit' ? (
+                <EditPanel id={id} onChanged={() => setRev(r => r + 1)} />
+              ) : tab === 'code' ? (
                 <div className="code-wrap">
                   <div className="files">
                     {job.tree.map(p => <button key={p} className={`file${p === file ? ' active' : ''}`} onClick={() => setFile(p)} title={p}>{p}</button>)}
@@ -156,7 +161,7 @@ export default function JobView({ id, justPaid }) {
                       <div className="locked">
                         <b>{code.totalLines - 12} more lines</b>
                         <div className="muted small" style={{ margin: '4px 0 14px' }}>Unlock to see and download the full project.</div>
-                        <PlanButton plan="oneOff" jobId={id} className="btn btn-primary">Unlock for $9</PlanButton>
+                        <PlanButton plan="oneOff" jobId={id} className="btn btn-primary">Unlock for $29</PlanButton>
                       </div>
                     )}
                   </div>

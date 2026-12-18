@@ -1,4 +1,4 @@
-import Uploader from './uploader';
+import Uploader from '@/app/uploader';
 import ProPlan from './pro-plan';
 import DemoWindow from './demo-window';
 import Hero from './hero';

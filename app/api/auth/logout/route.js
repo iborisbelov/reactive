@@ -1,7 +1,7 @@
 import { clearOwner } from '@/lib/web/owner.mjs';
-import { appUrl } from '@/lib/web/stripe.mjs';
+import { siteUrl } from '@/lib/web/urls.mjs';
 
 export async function POST() {
   await clearOwner();
-  return Response.redirect(`${appUrl()}/`, 303);
+  return Response.redirect(`${siteUrl()}/`, 303);
 }

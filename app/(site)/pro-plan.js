@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import PlanButton from './plan-button';
+import PlanButton from '@/app/plan-button';
 
 // Pro card with a monthly / yearly switch.
 export default function ProPlan() {

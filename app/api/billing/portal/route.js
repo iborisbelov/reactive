@@ -9,7 +9,7 @@ export async function POST() {
   const sub = getSubscription(owner);
   if (!sub?.customer) return Response.json({ error: 'No subscription on this account' }, { status: 404 });
   try {
-    const session = await stripe().billingPortal.sessions.create({ customer: sub.customer, return_url: `${appUrl()}/account` });
+    const session = await stripe().billingPortal.sessions.create({ customer: sub.customer, return_url: `${appUrl()}/billing` });
     return Response.json({ url: session.url });
   } catch (e) {
     console.error('[billing] portal:', e.message);

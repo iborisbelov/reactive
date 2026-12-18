@@ -126,7 +126,7 @@ export function DeleteAccount({ email, hasSubscription }) {
     e.preventDefault();
     setState({ busy: true });
     const r = await json('/api/account/delete', 'POST', { confirm });
-    if (r.ok) window.location.href = '/';
+    if (r.ok) window.location.href = '/login';
     else setState({ error: r.data.error || 'Could not delete the account' });
   }
   if (!open) return <button type="button" className="text-btn danger" onClick={() => setOpen(true)}>Delete account…</button>;

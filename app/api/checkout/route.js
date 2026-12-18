@@ -10,7 +10,7 @@ export async function POST(req) {
   const job = jobId ? getJob(jobId) : null;
   if (plan === 'oneOff' && (!job || job.status !== 'ready')) return Response.json({ error: 'Project is not ready' }, { status: 400 });
 
-  const back = job ? `${appUrl()}/job/${job.id}` : `${appUrl()}/#pricing`;
+  const back = job ? `${appUrl()}/job/${job.id}` : `${appUrl()}/billing`;
   const common = {
     client_reference_id: owner,
     metadata: { owner, jobId: job?.id || '' },

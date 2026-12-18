@@ -10,5 +10,5 @@ export async function GET(req) {
   const { jobId, owner } = await fulfillSession(session);
   // The paying email may belong to an existing account: switch this browser to it.
   if (owner && owner !== (await getOwner()) && session.metadata?.owner === (await getOwner())) await setOwner(owner);
-  return Response.redirect(jobId ? `${appUrl()}/job/${jobId}?paid=1` : `${appUrl()}/?subscribed=1`, 303);
+  return Response.redirect(jobId ? `${appUrl()}/job/${jobId}?paid=1` : `${appUrl()}/billing?subscribed=1`, 303);
 }
