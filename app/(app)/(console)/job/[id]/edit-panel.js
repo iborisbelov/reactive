@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import PlanButton from '@/app/plan-button';
 
 const EXAMPLES = ['Make all buttons green', 'Add a dark theme toggle', 'Add a settings screen with a profile name field', 'Make the header bigger and centered'];
@@ -10,6 +11,7 @@ export default function EditPanel({ id, onChanged }) {
   const [prompt, setPrompt] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState(null);
+  const router = useRouter(); // refresh() re-renders the sidebar's credit counter
 
   const load = () => fetch(`/api/jobs/${id}/edits`, { cache: 'no-store' }).then(r => r.json()).then(setState);
   useEffect(() => { load(); }, [id]);
@@ -22,14 +24,14 @@ export default function EditPanel({ id, onChanged }) {
     setBusy(false);
     if (r.ok) { setMsg({ ok: true, text: data.summary }); setPrompt(''); onChanged(); }
     else setMsg({ ok: false, text: data.error || 'Something went wrong', code: data.code });
-    load();
+    load(); router.refresh();
   }
   async function undo() {
     setBusy(true); setMsg(null);
     const r = await fetch(`/api/jobs/${id}/edits/undo`, { method: 'POST' });
     setBusy(false);
     if (r.ok) { setMsg({ ok: true, text: 'Last edit undone.' }); onChanged(); } else setMsg({ ok: false, text: 'Could not undo' });
-    load();
+    load(); router.refresh();
   }
 
   if (!state) return <div className="card-body muted">Loading…</div>;

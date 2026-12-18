@@ -54,6 +54,7 @@ export async function POST(req, { params }) {
   } catch (e) {
     if (version !== null) { restore(dir, version); await rebuildFromOutput(dir, JSON.parse(job.report || '{}')).catch(() => {}); }
     console.error('[editor]', job.id, e.message);
+    if (e.code === 'ai_busy') return Response.json({ error: e.message, code: 'ai_busy' }, { status: 503 });
     return Response.json({ error: e.message.startsWith('AI') ? e.message : `The change could not be applied: ${e.message.split('\n')[0]}` }, { status: 422 });
   } finally {
     busy.delete(job.id);
