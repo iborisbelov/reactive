@@ -4,7 +4,8 @@ import { ensureGrants, balance, CREDITS } from '@/lib/credits.mjs';
 import { hasActiveSubscription } from '@/lib/db.mjs';
 import { siteUrl } from '@/lib/web/urls.mjs';
 import Wordmark from '@/app/wordmark';
-import SideNav, { TabBar } from './side-nav';
+import { cookies } from 'next/headers';
+import SideNav, { TabBar, SideToggle } from './side-nav';
 
 
 // App shell in the "Assistant" layout: a quiet sidebar with recent projects like a chat history; the
@@ -21,15 +22,16 @@ export default async function ConsoleLayout({ children }) {
     );
   }
   ensureGrants(owner, { signedIn: true });
+  const mini = (await cookies()).get('side')?.value === 'mini';
   const pro = hasActiveSubscription(owner);
   const recent = listJobs(owner).slice(0, 12).map(j => ({ id: j.id, name: j.filename.replace(/\.zip$/i, ''), status: j.status }));
   const name = user.name || user.email;
   const credits = balance(owner);
   const meter = Math.max(0, Math.min(100, Math.round(credits / (pro ? CREDITS.proMonthly : CREDITS.welcome) * 100)));
   return (
-    <div className={'console'}>
+    <div className={mini ? 'console mini' : 'console'}>
       <aside className="sidebar">
-        <a href="/dashboard" className="side-logo"><Wordmark small /></a>
+        <div className="side-top"><a href="/dashboard" className="side-logo" aria-label="Reactive"><Wordmark small /></a><SideToggle /></div>
         <SideNav recent={recent} />
         <div className="side-credits-card">
           <div className="scc-row"><span className="label">AI credits</span><span>{credits}{pro ? '' : ` / ${CREDITS.welcome}`}</span></div>

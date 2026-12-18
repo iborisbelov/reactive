@@ -17,9 +17,9 @@ export default function SideNav({ recent = [] }) {
   return (
     <nav className="side-nav" aria-label="Main">
       {LINKS.map(([href, label, d]) => (
-        <a key={href} href={href} className={href === path ? 'on' : ''}><Icon d={d} />{label}</a>
+        <a key={href} href={href} className={href === path ? 'on' : ''} title={label}><Icon d={d} /><span className="side-label">{label}</span></a>
       ))}
-      <a href="https://reactive.to/guides/publish" className="side-ext"><Icon d={I.store} />Publish to stores</a>
+      <a href="https://reactive.to/guides/publish" className="side-ext" title="Publish to stores"><Icon d={I.store} /><span className="side-label">Publish to stores</span></a>
       {recent.length > 0 && <div className="side-recent">
         <span className="side-section">Recent</span>
         {recent.map(r => (
@@ -50,5 +50,20 @@ export function TabBar() {
         <a key="new" href="/dashboard#new" className="tab-new" aria-label="New conversion"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></a>
       ))}
     </nav>
+  );
+}
+
+// Collapses the desktop sidebar to an icon rail; remembered in a cookie so the server renders it the same way.
+export function SideToggle({ mini }) {
+  const toggle = () => {
+    const root = document.querySelector('.console');
+    const next = !root.classList.contains('mini');
+    root.classList.toggle('mini', next);
+    document.cookie = `side=${next ? 'mini' : 'full'}; path=/; max-age=31536000; samesite=lax`;
+  };
+  return (
+    <button type="button" className="side-toggle" onClick={toggle} aria-label="Collapse or expand the sidebar" title="Collapse sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" /><path d="M9 4v16" /></svg>
+    </button>
   );
 }

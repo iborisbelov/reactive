@@ -773,3 +773,46 @@ code, pre { font-family: var(--mono); }
   .phone-qr-open { display: inline-flex; }
 }
 .edit-panel .btn, .side .card .btn { max-width: 100%; white-space: normal; height: auto; min-height: 48px; padding-top: 10px; padding-bottom: 10px; text-align: center; }
+/* collapsible sidebar */
+.side-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 0 20px; }
+.console .side-top .side-logo { padding: 4px 12px; }
+.side-toggle { width: 32px; height: 32px; flex: none; border: 0; background: transparent; color: var(--muted-text); display: grid; place-items: center; cursor: pointer; }
+.side-toggle:hover { color: var(--ink); background: var(--panel-2); }
+.side-toggle:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+.console { transition: grid-template-columns .2s var(--ease); }
+@media (min-width: 861px) {
+  .console.mini { grid-template-columns: 72px 1fr; }
+  .console.mini .sidebar { padding: 16px 12px; align-items: center; }
+  .console.mini .side-top { flex-direction: column; gap: 12px; padding-bottom: 16px; }
+  .console.mini .side-top .side-logo { padding: 4px 0; }
+  .console.mini .side-logo .wordmark { font-size: 0; gap: 0; }
+  .console.mini .side-label, .console.mini .side-recent, .console.mini .side-credits-card, .console.mini .side-who, .console.mini .side-chev { display: none; }
+  .console.mini .side-nav { align-items: center; flex: 1; }
+  .console.mini .side-nav a { width: 44px; height: 44px; padding: 0; justify-content: center; }
+  .console.mini .side-nav a.on { box-shadow: inset 2px 0 0 var(--violet); }
+  .console.mini .side-account { padding: 0; }
+  .console.mini .side-account > summary { padding: 4px; justify-content: center; }
+  .console.mini .side-menu-pop { left: calc(100% + 10px); right: auto; bottom: 0; width: 230px; }
+  .console.mini .side-toggle svg { transform: scaleX(-1); }
+}
+@media (max-width: 860px) {
+  .side-toggle { display: none; }
+  .side-top { padding: 0; grid-column: 1; grid-row: 1; }
+  .console .side-top .side-logo { padding: 0; }
+}
+
+/* project page: adapt to the width the main column really has (sidebar open or not) */
+.console-main { container-type: inline-size; }
+@container (max-width: 1120px) {
+  .workspace { grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 20px; }
+}
+@container (max-width: 900px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .phone { height: 640px; }
+}
+.side .card-head { flex-wrap: wrap; }
+.side .stat-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.side .stat { padding: 16px 14px; min-width: 0; }
+.side .stat span { overflow-wrap: anywhere; }
+@media (min-width: 861px) { .console.mini .side-logo .wordmark .mark { font-size: 18px; } }
+@media (min-width: 861px) { .console .sidebar { z-index: 30; } }
