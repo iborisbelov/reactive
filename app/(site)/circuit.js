@@ -16,28 +16,33 @@ const RUNNERS = [
   ['w1', 9, 4, '#cfd1cc', 6],
 ];
 
-export default function Circuit({ className = 'circuit' }) {
+// lite: fewer wires and runners (sign-in screen).
+const LITE = new Set(['w2', 'w4', 'w7']);
+
+export default function Circuit({ className = 'circuit', lite = false }) {
+  const wires = lite ? WIRES.filter(([id]) => LITE.has(id)) : WIRES;
+  const runners = lite ? RUNNERS.filter(([id], i) => LITE.has(id) && i % 2 === 0) : RUNNERS;
   return (
       <svg className={className} viewBox="0 0 600 720" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
       <defs>{WIRES.map(([id, d]) => <path key={id} id={id} d={d} pathLength="1000" />)}</defs>
       <g fill="none" stroke="#dadbd8" strokeWidth="1" shapeRendering="crispEdges">
-        {WIRES.slice(0, 6).map(([id]) => <use key={id} href={`#${id}`} />)}
+        {wires.filter(([id]) => id !== 'w7').map(([id]) => <use key={id} href={`#${id}`} />)}
       </g>
       <use href="#w7" stroke="#b47cff" strokeWidth="1" opacity=".55" fill="none" />
       {/* signals sweeping along the wires */}
       <g fill="none" stroke="#8b43f5" strokeWidth="1.5" className="signals">
-        {['w2', 'w4', 'w5', 'w3'].map((id, i) => <use key={id} href={`#${id}`} className={`sig sig-${i}`} />)}
+        {['w2', 'w4', 'w5', 'w3'].filter(id => !lite || LITE.has(id)).map((id, i) => <use key={id} href={`#${id}`} className={`sig sig-${i}`} />)}
       </g>
-      <rect className="scan-box" x="200" y="120" width="80" height="80" fill="none" stroke="#cfd1cc" strokeDasharray="3 3" />
+      {!lite && <rect className="scan-box" x="200" y="120" width="80" height="80" fill="none" stroke="#cfd1cc" strokeDasharray="3 3" />}
       {/* junction pixels */}
       <rect className="blink b0" x="455" y="95" width="10" height="10" fill="#b47cff" />
-      <rect className="blink b1" x="455" y="285" width="10" height="10" fill="#cfd1cc" />
+      {!lite && <rect className="blink b1" x="455" y="285" width="10" height="10" fill="#cfd1cc" />}
       <rect className="blink b2" x="455" y="640" width="10" height="10" fill="#b47cff" />
-      <rect className="blink b3" x="140" y="135" width="10" height="10" fill="#b47cff" />
-      <rect className="blink b1" x="525" y="280" width="10" height="10" fill="#b47cff" />
-      <circle className="blink b2" cx="270" cy="440" r="3" fill="#cfd1cc" />
+      {!lite && <rect className="blink b3" x="140" y="135" width="10" height="10" fill="#b47cff" />}
+      {!lite && <rect className="blink b1" x="525" y="280" width="10" height="10" fill="#b47cff" />}
+      {!lite && <circle className="blink b2" cx="270" cy="440" r="3" fill="#cfd1cc" />}
       {/* pixels travelling the wires */}
-      {RUNNERS.map(([id, dur, begin, fill, s], i) => (
+      {runners.map(([id, dur, begin, fill, s], i) => (
         <rect key={i} x={-s / 2} y={-s / 2} width={s} height={s} fill={fill} className="runner">
           <animateMotion dur={`${dur}s`} begin={`${begin}s`} repeatCount="indefinite" calcMode="linear"><mpath href={`#${id}`} /></animateMotion>
         </rect>

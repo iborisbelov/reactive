@@ -346,7 +346,8 @@ code, pre { font-family: var(--mono); }
 /* Auth screen (app.reactive.to/login) */
 .auth-page { position: relative; overflow: hidden; min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; background: var(--paper); }
 .auth-page > header, .auth-page > main, .auth-page > footer { position: relative; z-index: 2; }
-.auth-circuit { width: 40%; opacity: .9; }
+.auth-circuit { width: 34%; opacity: .85; }
+.auth-circuit-left { right: auto; left: 0; transform: scaleX(-1); }
 .auth-top { display: flex; justify-content: center; padding: 48px 24px 0; }
 .auth-main { display: flex; align-items: center; justify-content: center; padding: 32px 20px; }
 .auth-card { width: 100%; max-width: 420px; background: var(--white); border: 1px solid var(--rule); padding: 36px 32px; }

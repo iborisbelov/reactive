@@ -9,7 +9,8 @@ export default function AuthLayout({ children }) {
   return (
     <div className="auth-page">
       <HeroDots full />
-      <Circuit className="circuit auth-circuit" />
+      <Circuit lite className="circuit auth-circuit" />
+      <Circuit lite className="circuit auth-circuit auth-circuit-left" />
       <header className="auth-top"><a href={s} aria-label="reactive.to"><Wordmark /></a></header>
       <main className="auth-main">{children}</main>
       <footer className="auth-legal">
