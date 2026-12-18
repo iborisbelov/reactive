@@ -104,6 +104,26 @@ code, pre { font-family: var(--mono); }
 .dots-b { left: 0; right: 0; bottom: 0; height: 190px; -webkit-mask-image: linear-gradient(to top, #000 20%, transparent); mask-image: linear-gradient(to top, #000 20%, transparent); }
 .pix { position: absolute; z-index: 1; background-image: radial-gradient(var(--violet-light) 1.2px, transparent 1.5px); background-size: 8px 8px; opacity: .55; }
 .circuit { position: absolute; z-index: 1; right: 0; top: 0; height: 100%; width: 46%; pointer-events: none; }
+.hero-dots { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.sig { stroke-dasharray: 70 930; stroke-dashoffset: 1000; animation: sig 4.5s linear infinite; }
+.sig-1 { animation-duration: 6s; animation-delay: -2s; }
+.sig-2 { animation-duration: 7s; animation-delay: -4s; }
+.sig-3 { animation-duration: 3.5s; animation-delay: -1s; stroke: #b47cff; }
+@keyframes sig { to { stroke-dashoffset: 0; } }
+.scan-box { animation: march 1.2s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -12; } }
+.blink { animation: blink 2.4s steps(1) infinite; transform-box: fill-box; transform-origin: center; }
+.b1 { animation-delay: -.6s; } .b2 { animation-delay: -1.2s; } .b3 { animation-delay: -1.8s; }
+@keyframes blink { 0%, 60% { opacity: 1; } 70% { opacity: .2; } 80% { opacity: 1; } 90% { opacity: .35; } }
+.drift-a { animation: drift-a 9s ease-in-out infinite alternate; }
+.drift-b { animation: drift-b 11s ease-in-out infinite alternate; }
+@keyframes drift-a { to { transform: translate(24px, -16px); opacity: .25; } }
+@keyframes drift-b { to { transform: translate(-20px, -24px); opacity: .8; } }
+@media (prefers-reduced-motion: reduce) {
+  .sig, .scan-box, .blink, .drift-a, .drift-b { animation: none; }
+  .sig { stroke-dasharray: none; opacity: 0; }
+  .runner { display: none; }
+}
 
 /* Sections */
 .section { padding-top: 120px; }

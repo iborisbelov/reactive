@@ -19,13 +19,13 @@ export default function Privacy() {
         <li><b>Stripe</b>: payments and subscriptions.</li>
         <li><b>Google</b>: sign-in, only if you choose “Continue with Google”.</li>
         <li><b>Resend</b>: delivery of sign-in emails.</li>
-        <li><b>[Hosting provider]</b>: servers and storage.</li>
+        <li><b>Hostinger</b>: servers and storage.</li>
       </ul>
       <p>Some processors are outside your country; transfers rely on standard contractual clauses or equivalent safeguards. We do not sell personal data and do not use your code to train AI models.</p>
       <h2>How long we keep it</h2>
       <p>Projects and account data are kept until you delete them or your account. Payment records are kept as long as tax law requires. Server logs are kept for up to 30 days.</p>
       <h2>Your rights</h2>
-      <p>You can access and download your data (Account → Download my data), correct it, delete your account (Account → Delete account), object to or restrict processing, and complain to your data protection authority. For anything else, write to {LEGAL.email}.</p>
+      <p>You can access and download your data (Account → Download my data), correct it, delete your account (Account → Delete account), object to or restrict processing, and complain to your data protection authority (in Canada, the Office of the Privacy Commissioner of Canada; in Alberta, the Office of the Information and Privacy Commissioner). For anything else, write to {LEGAL.email}.</p>
       <h2>Cookies</h2>
       <p>We only use cookies needed to run the Service. See the <a href="/cookies">Cookie Policy</a>.</p>
     </LegalPage>

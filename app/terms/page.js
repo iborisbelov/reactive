@@ -22,7 +22,7 @@ export default function Terms() {
       <h2>8. Ending use</h2>
       <p>You can delete your account at any time in Account → Data & privacy. We may end the agreement if you materially breach these terms.</p>
       <h2>9. Law and contact</h2>
-      <p>These terms are governed by the laws of [jurisdiction]. Questions: {LEGAL.email}.</p>
+      <p>These terms are governed by the laws of {LEGAL.jurisdiction}, and disputes go to {LEGAL.courts}, unless consumer law where you live gives you the right to bring a claim locally. Questions: {LEGAL.email}.</p>
     </LegalPage>
   );
 }
