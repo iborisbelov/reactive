@@ -1,0 +1,8 @@
+.app { padding: 24px; background-color: #f9fafb; flex: 1; }
+.title { font-size: 28px; font-weight: 700; color: #111827; margin-bottom: 16px; }
+.row { display: flex; flex-direction: row; align-items: center; margin-bottom: 8px; }
+.input { flex: 1; border: 1px solid #d1d5db; border-radius: 8px; padding: 10px; background-color: #fff; }
+.btn { background-color: #111827; padding: 10px 16px; border-radius: 8px; margin-left: 8px; cursor: pointer; }
+.btn-text { color: #fff; font-weight: 600; }
+.item { padding: 12px; background-color: #fff; border-radius: 8px; margin-bottom: 6px; }
+.done { opacity: 0.4; }

@@ -1,0 +1,11 @@
+.expense-form { background-color: #fff; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+.form-title { font-size: 16px; font-weight: 600; margin: 0 0 12px; }
+.form-row { margin-bottom: 10px; }
+.field-label { display: block; font-size: 13px; color: #374151; margin-bottom: 4px; }
+.field { width: 100%; border: 1px solid #d1d5db; border-radius: 8px; padding: 10px; font-size: 15px; }
+.field:focus { border-color: #4f46e5; }
+.chips { display: flex; flex-direction: row; flex-wrap: wrap; margin-bottom: 12px; }
+.chip { padding: 6px 12px; border-radius: 999px; border: 1px solid #d1d5db; margin-right: 8px; background-color: #fff; text-transform: capitalize; }
+.chip-active { background-color: #111827; border-color: #111827; color: #fff; }
+.error { color: #b91c1c; font-size: 13px; margin: 0 0 8px; }
+.submit { width: 100%; background-color: #4f46e5; color: #fff; padding: 12px; border-radius: 8px; border: none; font-weight: 600; }

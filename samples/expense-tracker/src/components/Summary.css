@@ -1,0 +1,6 @@
+.summary { background-color: #111827; border-radius: 12px; padding: 16px; }
+.summary-row { display: flex; flex-direction: row; justify-content: space-between; margin-bottom: 8px; }
+.summary-label { color: #9ca3af; font-size: 14px; }
+.summary-value { color: #fff; font-weight: 700; font-size: 14px; }
+.summary-note { color: #d1d5db; font-size: 13px; margin-bottom: 8px; }
+.link-button { background: none; border: none; color: #a5b4fc; padding: 0; text-align: left; }

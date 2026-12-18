@@ -1,0 +1,16 @@
+[Unit]
+Description=reactive.to web (Next.js)
+After=network.target
+
+[Service]
+Type=simple
+User=reactive
+WorkingDirectory=/srv/reactive
+EnvironmentFile=/srv/reactive/.env.production
+Environment=NODE_ENV=production PORT=3210
+ExecStart=/usr/bin/npm run start -- -p 3210
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
