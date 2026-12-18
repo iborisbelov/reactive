@@ -23,7 +23,7 @@ const STATUS = {
   failed: ['err', 'Failed'],
 };
 
-export default function JobView({ id, justPaid }) {
+export default function JobView({ id, justPaid, siteHref = '' }) {
   const [job, setJob] = useState(null);
   const [tab, setTab] = useState('edit');
   const [file, setFile] = useState(null);
@@ -60,6 +60,7 @@ export default function JobView({ id, justPaid }) {
       const data = await res.json();
       if (!alive) return;
       setJob(data);
+      if (!data.mine) setTab('report'); // someone else's project: no AI edit or code
       if (data.status === 'queued' || data.status === 'processing') timer = setTimeout(load, 1200);
     };
     load();
@@ -93,7 +94,7 @@ export default function JobView({ id, justPaid }) {
           <div className="muted small">React → React Native (Expo)</div>
         </div>
         <div className="job-actions">
-          {job.status === 'ready' && !walking && (job.unlocked
+          {job.mine && job.status === 'ready' && !walking && (job.unlocked
             ? <a className="btn btn-primary btn-lg" href={`/api/jobs/${id}/download`}>↓ Download Expo project</a>
             : <PlanButton plan="oneOff" jobId={id} className="btn btn-primary btn-lg">Unlock download · $49</PlanButton>)}
           {job.mine && job.status !== 'processing' && (
@@ -136,7 +137,7 @@ export default function JobView({ id, justPaid }) {
           <div className="card">
             <div className="card-head"><b>Live preview</b><span className="label">react-native-web</span></div>
             <DevicePreview html={previewHtml} background={job.report.pageBg || "#ffffff"} />
-            <PhonePreview id={id} rev={rev} />
+            {job.mine && <PhonePreview id={id} rev={rev} />}
           </div>
 
           <div className="side">
@@ -146,14 +147,23 @@ export default function JobView({ id, justPaid }) {
               <div className="stat"><b>{job.report.warnings.length}</b><span className="muted small">to review</span></div>
             </div>
 
+            {!job.mine && (
+              <div className="card shared-card">
+                <span className="label">Shared preview</span>
+                <b>This app was converted from React to React Native with Reactive.</b>
+                <p className="muted">Try it in the live preview. Convert your own React app the same way: free preview, no sign-up needed.</p>
+                <a className="btn btn-primary" href={`${siteHref}/#upload`}>Convert your own app</a>
+              </div>
+            )}
+
             <div className="card">
               <div className="card-head">
-                <div className="tabs">
+                {job.mine ? <div className="tabs">
                   <button className={`tab${tab === 'edit' ? ' active' : ''}`} onClick={() => setTab('edit')}>AI edit</button>
                   <button className={`tab${tab === 'code' ? ' active' : ''}`} onClick={() => setTab('code')}>Code</button>
                   <button className={`tab${tab === 'report' ? ' active' : ''}`} onClick={() => setTab('report')}>Report</button>
-                </div>
-                <span className="muted small">{job.unlocked ? 'Full access' : 'Preview: first 12 lines'}</span>
+                </div> : <b>Conversion report</b>}
+                {job.mine && <span className="muted small">{job.unlocked ? 'Full access' : 'Preview: first 12 lines'}</span>}
               </div>
 
               {tab === 'edit' ? (
@@ -189,7 +199,7 @@ export default function JobView({ id, justPaid }) {
               )}
             </div>
 
-            {!job.unlocked && (
+            {job.mine && !job.unlocked && (
               <div className="card paybox">
                 <b>Converting several apps?</b>
                 <span className="muted small">Pro unlocks every project you convert: $36/month or $297/year.</span>

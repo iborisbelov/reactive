@@ -869,3 +869,10 @@ code, pre { font-family: var(--mono); }
   .job-actions { width: 100%; }
   .job-actions .btn-lg { flex: 1; }
 }
+/* signed-out pages in the app: centred column */
+.console.anon .page { margin-left: auto; margin-right: auto; }
+.console.anon .console-top { padding-left: max(24px, calc((100% - 1400px) / 2 + 40px)); padding-right: max(24px, calc((100% - 1400px) / 2 + 40px)); }
+/* someone else's project, opened from a link */
+.shared-card { padding: 24px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.shared-card b { font-weight: 400; font-size: 20px; letter-spacing: -.01em; line-height: 1.3; }
+.shared-card p { margin: 0 0 6px; font-size: 15px; }
