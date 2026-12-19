@@ -48,3 +48,11 @@ export const Platform = { OS: 'ios', select: o => o.ios ?? o.native ?? o.default
 export const Dimensions = { get: () => ({ width: 390, height: 844, scale: 3, fontScale: 1 }) };
 export const Alert = { alert: () => {} };
 export const AppRegistry = { registerComponent: () => {}, runApplication: () => {} };
+export const BackHandler = { addEventListener: () => ({ remove() {} }) };
+export const Appearance = { getColorScheme: () => 'light', addChangeListener: () => ({ remove() {} }) };
+export const PixelRatio = { get: () => 3, getFontScale: () => 1, roundToNearestPixel: n => n };
+export const useColorScheme = () => 'light';
+export const useWindowDimensions = () => Dimensions.get();
+export const FlatList = host('FlatList');
+export const KeyboardAvoidingView = host('KeyboardAvoidingView');
+export const Modal = host('Modal');

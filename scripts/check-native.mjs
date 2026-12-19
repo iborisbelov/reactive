@@ -57,9 +57,12 @@ async function check(dir) {
         b.onResolve({ filter: /^react-native$/ }, () => ({ path: path.join(ROOT, 'scripts/rn-strict.mjs') }));
         b.onResolve({ filter: /^expo-image$/ }, () => ({ path: 'expo-image', namespace: 'virtual' }));
         b.onResolve({ filter: /^expo-sqlite\/kv-store$/ }, () => ({ path: 'kv-store', namespace: 'virtual' }));
+        b.onResolve({ filter: /^react-native-svg$/ }, () => ({ path: 'svg', namespace: 'virtual' }));
         b.onLoad({ filter: /.*/, namespace: 'virtual' }, a => ({
           resolveDir: ROOT, loader: 'js',
-          contents: a.path === 'expo-image'
+          contents: a.path === 'svg'
+            ? `import { View } from ${JSON.stringify(path.join(ROOT, 'scripts/rn-strict.mjs'))}; const S = View; export default S; export const Svg = S, Path = S, Circle = S, Rect = S, Line = S, Polyline = S, Polygon = S, Ellipse = S, G = S, Defs = S, ClipPath = S, Mask = S, LinearGradient = S, Stop = S, Text = S, TSpan = S, Use = S;`
+            : a.path === 'expo-image'
             ? `export { Image } from ${JSON.stringify(path.join(ROOT, 'scripts/rn-strict.mjs'))};`
             : `const m = new Map(); export default { getItemSync: k => m.get(k) ?? null, setItemSync: (k, v) => m.set(k, v), removeItemSync: k => m.delete(k), clearSync: () => m.clear(), getKeyByIndexSync: i => [...m.keys()][i] ?? null, getLengthSync: () => m.size };`,
         }));
@@ -80,7 +83,7 @@ for (const dir of dirs) {
     warnings.forEach(w => console.log(`    ! ${w}`));
   } catch (e) {
     failed++;
-    console.log(`✗ ${dir}: ${e.message.split('\n')[0]}`);
+    console.log(`✗ ${dir}: ${e.message.split("\n").slice(0,8).join(" | ")}`);
   }
 }
 process.exit(failed ? 1 : 0);
