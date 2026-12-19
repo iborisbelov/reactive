@@ -96,6 +96,7 @@ code, pre { font-family: var(--mono); }
 /* Hero */
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--rule); min-height: 640px; }
 .hero-inner { position: relative; z-index: 2; text-align: center; padding-top: 104px; padding-bottom: 168px; }
+.accent-text { color: var(--accent); }
 .display { font-size: clamp(42px, 6.2vw, 80px); line-height: 1.1; letter-spacing: -.04em; font-weight: 400; margin: 0 auto; max-width: 1000px; text-wrap: balance; }
 .lead { font-size: 20px; line-height: 1.5; color: var(--muted-text); max-width: 770px; margin: 28px auto 0; text-wrap: pretty; }
 .hero-cta { display: flex; justify-content: center; align-items: center; gap: 44px; margin-top: 44px; flex-wrap: wrap; }
