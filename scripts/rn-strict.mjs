@@ -56,3 +56,20 @@ export const useWindowDimensions = () => Dimensions.get();
 export const FlatList = host('FlatList');
 export const KeyboardAvoidingView = host('KeyboardAvoidingView');
 export const Modal = host('Modal');
+// Animated: values hold numbers, animations finish at once (the check renders a single frame).
+class AnimatedValue {
+  constructor(v) { this._v = v; }
+  setValue(v) { this._v = v; }
+  interpolate() { return this; }
+  __getValue() { return this._v; }
+}
+const anim = (v, cfg) => ({ start: cb => { v.setValue(cfg.toValue); cb && cb({ finished: true }); }, stop() {} });
+export const Animated = {
+  Value: AnimatedValue,
+  timing: anim, spring: anim,
+  parallel: list => ({ start: cb => { list.forEach(a => a.start()); cb && cb({ finished: true }); }, stop() {} }),
+  sequence: list => ({ start: cb => { list.forEach(a => a.start()); cb && cb({ finished: true }); }, stop() {} }),
+  createAnimatedComponent: C => C,
+  View, Text, Image,
+};
+export const PanResponder = { create: () => ({ panHandlers: {} }) };
