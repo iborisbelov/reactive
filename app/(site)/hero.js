@@ -15,7 +15,7 @@ export default function Hero() {
       <Circuit className="circuit hero-circuit hero-circuit-left" lite />
 
       <div className="container hero-inner">
-        <h1 className="display">#1 AI Converter<br />React apps to React Native</h1>
+        <h1 className="display">AI Converter React<br />to React Native</h1>
         <p className="lead">Upload your React web project and get a ready-to-run Expo app: components, events and CSS rewritten into native primitives. Preview it in the browser, pay only to download.</p>
         <div className="hero-cta">
           <a href="#upload" className="btn btn-primary btn-lg">Convert your project</a>
