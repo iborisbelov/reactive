@@ -4,6 +4,7 @@ import PlanButton from '@/app/plan-button';
 import EditPanel from './edit-panel';
 import PhonePreview from './phone-preview';
 import DevicePreview from './device-preview';
+import ServerCard from './server-card';
 import ProjectMenu from './project-menu';
 
 // What the pipeline does, shown step by step while a fresh upload converts.
@@ -137,6 +138,7 @@ export default function JobView({ id, justPaid, siteHref = '' }) {
           <div className="card">
             <div className="card-head"><b>Live preview</b><span className="label">react-native-web</span></div>
             <DevicePreview html={previewHtml} background={job.report.pageBg || "#ffffff"} />
+            {job.server && <ServerCard id={id} server={job.server} onSaved={() => setRev(r => r + 1)} />}
             {job.mine && <PhonePreview id={id} rev={rev} />}
           </div>
 

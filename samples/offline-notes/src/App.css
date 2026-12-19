@@ -1,0 +1,33 @@
+.app { padding: 20px 16px 40px; max-width: 640px; margin: 0 auto; }
+.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.top h1 { margin: 0; font-size: 28px; }
+.muted { color: #75727f; font-size: 13px; margin: 2px 0 0; }
+.primary { background: #1c1b22; color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 600; }
+.ghost { background: transparent; border: none; color: #6d5efc; font-weight: 600; padding: 4px 6px; }
+.danger { background: #fde8e8; color: #b42318; border: none; border-radius: 10px; padding: 10px 14px; font-weight: 600; }
+.sidebar { margin-bottom: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.chip { display: flex; align-items: center; gap: 6px; background: #fff; border: 1px solid #e4e2dc; border-radius: 999px; padding: 6px 12px; color: #1c1b22; font-size: 14px; }
+.chip.on { background: #1c1b22; color: #fff; border-color: #1c1b22; }
+.chip.tag { color: #6d5efc; }
+.dot { width: 8px; height: 8px; border-radius: 4px; }
+.add-folder { display: flex; gap: 8px; }
+.add-folder input { flex: 1; border: 1px solid #e4e2dc; border-radius: 10px; padding: 8px 10px; background: #fff; }
+.add-folder button { background: #fff; border: 1px solid #e4e2dc; border-radius: 10px; padding: 8px 12px; }
+.error { color: #b42318; font-size: 13px; }
+.toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+.search { flex: 1; border: 1px solid #e4e2dc; border-radius: 10px; padding: 10px 12px; background: #fff; font-size: 15px; }
+.seg { display: flex; background: #ebe9e3; border-radius: 10px; padding: 3px; }
+.seg-btn { background: transparent; border: none; padding: 6px 10px; border-radius: 8px; color: #75727f; font-weight: 600; }
+.seg-btn.on { background: #fff; color: #1c1b22; }
+.notes { list-style: none; padding: 0; margin: 0; }
+.note { background: #fff; border: 1px solid #e4e2dc; border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+.note-head { display: flex; justify-content: space-between; align-items: center; }
+.note h3 { margin: 0; font-size: 17px; }
+.preview { color: #4a4855; margin: 6px 0; font-size: 14px; }
+.meta { color: #9a97a3; font-size: 12px; margin: 0; }
+.empty { color: #75727f; text-align: center; padding: 40px 0; }
+.editor-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.row { display: flex; gap: 8px; }
+.title-input { width: 100%; border: none; background: transparent; font-size: 26px; font-weight: 700; padding: 6px 0; margin-bottom: 10px; }
+.body-input { width: 100%; min-height: 240px; border: 1px solid #e4e2dc; border-radius: 12px; padding: 12px; background: #fff; font-size: 16px; line-height: 1.5; margin-bottom: 8px; }

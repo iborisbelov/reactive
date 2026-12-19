@@ -8,7 +8,7 @@
     "start": "next start",
     "worker": "node worker/index.mjs",
     "test:convert": "node scripts/convert-sample.mjs",
-    "test:native": "node scripts/check-native.mjs samples/todo-app samples/expense-tracker samples/recipes samples/team-tasks"
+    "test:native": "node scripts/check-native.mjs samples/todo-app samples/expense-tracker samples/recipes samples/team-tasks samples/offline-notes samples/feedback-board"
   },
   "dependencies": {
     "@babel/generator": "^8.1.8",
