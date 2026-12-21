@@ -73,3 +73,4 @@ export const Animated = {
   View, Text, Image,
 };
 export const PanResponder = { create: () => ({ panHandlers: {} }) };
+export const Keyboard = { addListener: () => ({ remove() {} }), dismiss() {} };

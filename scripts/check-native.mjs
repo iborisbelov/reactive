@@ -57,6 +57,9 @@ async function check(dir) {
         b.onResolve({ filter: /^react-native$/ }, () => ({ path: path.join(ROOT, 'scripts/rn-strict.mjs') }));
         b.onResolve({ filter: /^expo-image$/ }, () => ({ path: 'expo-image', namespace: 'virtual' }));
         b.onResolve({ filter: /^expo-sqlite\/kv-store$/ }, () => ({ path: 'kv-store', namespace: 'virtual' }));
+        b.onResolve({ filter: /^expo-font$/ }, () => ({ path: 'expo-font', namespace: 'font' }));
+        b.onResolve({ filter: /^@expo-google-fonts\// }, a => ({ path: a.path, namespace: 'font' }));
+        b.onLoad({ filter: /.*/, namespace: 'font' }, a => ({ loader: 'js', contents: a.path === 'expo-font' ? 'export const useFonts = () => [true, null];' : 'module.exports = new Proxy({}, { get: (_, k) => k === "__esModule" ? false : 1 });' }));
         b.onResolve({ filter: /^react-native-svg$/ }, () => ({ path: 'svg', namespace: 'virtual' }));
         b.onLoad({ filter: /.*/, namespace: 'virtual' }, a => ({
           resolveDir: ROOT, loader: 'js',

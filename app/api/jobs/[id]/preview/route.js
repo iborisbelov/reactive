@@ -11,7 +11,7 @@ export async function GET(_req, { params }) {
   return new Response(html, {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
-      'Content-Security-Policy': `sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: https:; font-src data:; connect-src https:${process.env.NODE_ENV === 'production' ? '' : ' http://localhost:* http://127.0.0.1:*'}`,
+      'Content-Security-Policy': `sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; img-src data: https:; font-src data: https://fonts.gstatic.com; connect-src https:${process.env.NODE_ENV === 'production' ? '' : ' http://localhost:* http://127.0.0.1:*'}`,
       'X-Content-Type-Options': 'nosniff',
       'Cache-Control': 'private, max-age=300',
     },
