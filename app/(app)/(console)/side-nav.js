@@ -33,7 +33,7 @@ export default function SideNav({ recent = [], site }) {
   );
 }
 
-// Phones: bottom tab bar, New conversion as the raised violet button in the middle.
+// Phones: bottom tab bar, New conversion as the raised blue button in the middle.
 const tabs = site => [['/dashboard', 'Projects', I.grid], [`${site}/guides/publish`, 'Publish', I.store], null, [REPO_URL, 'GitHub', I.star], [`${REPO_URL}/issues/new/choose`, 'Report', I.flag]];
 export function TabBar({ site }) {
   const path = usePathname();

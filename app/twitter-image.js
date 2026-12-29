@@ -4,26 +4,28 @@ export const alt = 'Reactive — convert React apps to React Native';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-// Share card in the site's style: paper background, dot field, circuit line, black CTA.
+const PAIRS = [['<div>', '<View>'], ['<p>', '<Text>'], ['onClick', 'onPress'], ['.css', 'StyleSheet']];
+
+// Share card in the site's style: dark background, React blue, the conversion itself as the picture.
 export default function Image() {
-  const dots = 'radial-gradient(#cfd1cc 1.4px, transparent 1.6px)';
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#f8f8f5', padding: '64px 72px', fontFamily: 'Arial', position: 'relative' }}>
-        <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 300, backgroundImage: dots, backgroundSize: '12px 12px', opacity: 0.8 }} />
-        <div style={{ position: 'absolute', right: 160, top: 0, bottom: 0, width: 2, background: '#b47cff' }} />
-        <div style={{ position: 'absolute', right: 152, top: 120, width: 18, height: 18, background: '#8b43f5' }} />
-        <div style={{ position: 'absolute', right: 152, top: 430, width: 18, height: 18, background: '#ff9bb8' }} />
-        <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 34, letterSpacing: 6, color: '#171818' }}>
-          <div style={{ width: 14, height: 14, background: '#cfd1cc' }} /><div style={{ width: 16, height: 2, background: '#171818' }} /><div style={{ width: 14, height: 14, background: '#8b43f5' }} />REACTIVE
+      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#0b1015', color: '#eef4f8', padding: '64px 72px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 18, fontSize: 40 }}>
+          <svg width="60" height="48" viewBox="0 0 30 24" fill="none"><path d="M14 19H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3M2 8.5h13" stroke="#eef4f8" strokeWidth="2.4" strokeLinecap="round" /><rect x="17.5" y="8" width="11" height="15" rx="2.8" fill="#61dafb" /></svg>
+          Reactive
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: 84, lineHeight: 1.05, letterSpacing: -3, color: '#171818' }}>React apps to</div>
-          <div style={{ fontSize: 84, lineHeight: 1.05, letterSpacing: -3, color: '#171818' }}>React Native, in seconds.</div>
-          <div style={{ fontSize: 30, color: '#6c7075', marginTop: 24 }}>Free · Open source · Exports an Expo project</div>
+        <div style={{ display: 'flex', flexDirection: 'column', fontSize: 100, lineHeight: 1.05, letterSpacing: -3 }}>
+          <div>Convert React</div>
+          <div style={{ display: 'flex' }}>to<span style={{ color: '#61dafb', marginLeft: 26 }}>React Native</span></div>
+          <div style={{ fontSize: 32, letterSpacing: 0, color: '#a3b3c0', marginTop: 24 }}>Free and open source. Exports an Expo project.</div>
         </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 20, letterSpacing: 3, color: '#6c7075' }}>
-          <span>INPUT / REACT</span><span>OUTPUT / REACT NATIVE</span>
+        <div style={{ display: 'flex', gap: 16, fontSize: 26 }}>
+          {PAIRS.map(([a, b]) => (
+            <div key={a} style={{ display: 'flex', gap: 12, background: '#172029', border: '1px solid #25313c', borderRadius: 12, padding: '12px 20px' }}>
+              <span style={{ color: '#a3b3c0' }}>{a}</span><span style={{ color: '#7c8d9b' }}>→</span><span style={{ color: '#61dafb' }}>{b}</span>
+            </div>
+          ))}
         </div>
       </div>
     ),

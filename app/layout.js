@@ -1,7 +1,8 @@
-import { JetBrains_Mono } from 'next/font/google';
+import { Figtree, JetBrains_Mono } from 'next/font/google';
 import { SITE, NAME, DESCRIPTION } from '@/lib/web/seo.mjs';
 import './globals.css';
 
+const sans = Figtree({ subsets: ['latin'], variable: '--font-sans' });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
 
 export const metadata = {
@@ -19,11 +20,11 @@ export const metadata = {
   formatDetection: { telephone: false, email: false },
 };
 
-export const viewport = { themeColor: '#f8f8f5', width: 'device-width', initialScale: 1 };
+export const viewport = { themeColor: '#0b1015', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={mono.variable}>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );

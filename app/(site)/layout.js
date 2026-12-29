@@ -20,7 +20,7 @@ export default function SiteLayout({ children }) {
             </div>
             <a className="nav-account" href={`${appUrl()}/dashboard`}>Dashboard</a>
             <GitHubStar />
-            <a href="/#upload" className="btn btn-primary btn-sm">Convert<span className="hide-sm"> a project</span></a>
+            <a href="/#upload" className="btn btn-primary btn-sm"><span>Convert<span className="hide-sm"> a project</span></span></a>
           </div>
         </div>
       </nav>

@@ -1,5 +1,4 @@
 import Uploader from '@/app/uploader';
-import DemoWindow from './demo-window';
 import Hero from './hero';
 import { SITE, NAME, DESCRIPTION, ORG, FAQ, REPO_URL } from '@/lib/web/seo.mjs';
 
@@ -76,24 +75,9 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }} />
       <Hero />
 
-      <section className="container section" id="demo">
-        <div className="section-split">
-          <div className="section-head">
-            <div className="eyebrow">Live conversion</div>
-            <h2 className="h2">Your components.<br />Native output.</h2>
-          </div>
-          <p className="aside-lead">Same state, same logic, rewritten for React Native.</p>
-        </div>
-        <div className="demo-wrap">
-          <div className="demo-meta"><span className="label">reactive.to / samples / todo-app</span><span className="label">Two-way preview</span></div>
-          <DemoWindow />
-        </div>
-      </section>
-
       <section className="container section" id="upload">
         <div className="upload-grid">
           <div className="section-head">
-            <div className="eyebrow">Try it now</div>
             <h2 className="h2">Drop a project.<br />Preview in seconds.</h2>
             <p className="section-lead">A .zip of your source is enough. Conversion takes about ten seconds. No account needed.</p>
           </div>
@@ -122,7 +106,6 @@ export default function Home() {
       <section className="container section">
         <div className="section-split">
           <div className="section-head">
-            <div className="eyebrow">What gets converted</div>
             <h2 className="h2">Web primitives in,<br />native primitives out.</h2>
           </div>
           <p className="aside-lead">Every change is listed in CONVERSION_REPORT.md.</p>
@@ -137,7 +120,6 @@ export default function Home() {
       <section className="container section" id="faq">
         <div className="section-split">
           <div className="section-head">
-            <div className="eyebrow">FAQ</div>
             <h2 className="h2">Questions, answered.</h2>
           </div>
         </div>
