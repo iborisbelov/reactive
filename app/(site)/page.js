@@ -1,9 +1,7 @@
 import Uploader from '@/app/uploader';
-import ProPlan from './pro-plan';
 import DemoWindow from './demo-window';
 import Hero from './hero';
-import { PRICES } from '@/lib/web/stripe.mjs';
-import { SITE, NAME, DESCRIPTION, ORG, FAQ } from '@/lib/web/seo.mjs';
+import { SITE, NAME, DESCRIPTION, ORG, FAQ, REPO_URL } from '@/lib/web/seo.mjs';
 
 const MAPPINGS = [
   ['<div>, <section>, <li>…', '<View>'],
@@ -15,7 +13,7 @@ const MAPPINGS = [
   ['ReactDOM.createRoot', 'registerRootComponent (Expo)'],
 ];
 
-// Structured data for search and answer engines: organization, the product with its prices, FAQ and how-to.
+// Structured data for search and answer engines: organization, the product, its source code, FAQ and how-to.
 const JSON_LD = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -24,18 +22,14 @@ const JSON_LD = {
     { '@type': 'WebSite', '@id': `${SITE}#site`, url: SITE, name: NAME, publisher: { '@id': `${SITE}#org` } },
     { '@type': 'SoftwareApplication', name: `${NAME} — React to React Native converter`, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web',
       url: SITE, description: DESCRIPTION, publisher: { '@id': `${SITE}#org` },
-      offers: [
-        { '@type': 'Offer', name: 'Preview', price: '0', priceCurrency: 'USD' },
-        { '@type': 'Offer', name: 'Single project', price: '49', priceCurrency: 'USD' },
-        { '@type': 'Offer', name: 'Pro monthly', price: '36', priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: '36', priceCurrency: 'USD', unitCode: 'MON' } },
-        { '@type': 'Offer', name: 'Pro yearly', price: '297', priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: '297', priceCurrency: 'USD', unitCode: 'ANN' } },
-      ] },
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareSourceCode', name: NAME, codeRepository: REPO_URL, programmingLanguage: 'JavaScript', license: 'https://opensource.org/license/mit' },
     { '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     { '@type': 'HowTo', name: 'How to convert a React app to React Native', totalTime: 'PT1M',
       step: [
         { '@type': 'HowToStep', name: 'Upload', text: 'Upload a .zip of your React project or paste a public GitHub link.' },
         { '@type': 'HowToStep', name: 'Convert', text: 'Reactive rewrites JSX, events and CSS into React Native components and StyleSheet.' },
-        { '@type': 'HowToStep', name: 'Preview and edit', text: 'Try the converted app in the browser and change it with the AI editor.' },
+        { '@type': 'HowToStep', name: 'Preview', text: 'Try the converted app in the browser or on your phone with Expo Go.' },
         { '@type': 'HowToStep', name: 'Download', text: 'Download the Expo project and run npx expo start, or build it for the stores with EAS.' },
       ] },
   ],
@@ -65,7 +59,7 @@ const STEPS = [
         <div className="ui-item done">Ship the app</div>
       </div>
     </div>],
-  ['Download', 'Pay once and get the full Expo project, ready for npx expo start.',
+  ['Download', 'Get the full Expo project, ready for npx expo start.',
     <div className="ui ui-tree">
       <div>▾ converted-app</div>
       <div className="in">app.json</div>
@@ -76,8 +70,7 @@ const STEPS = [
     </div>],
 ];
 
-export default async function Home({ searchParams }) {
-  const { subscribed } = await searchParams;
+export default function Home() {
   return (
     <main className="home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }} />
@@ -102,10 +95,9 @@ export default async function Home({ searchParams }) {
           <div className="section-head">
             <div className="eyebrow">Try it now</div>
             <h2 className="h2">Drop a project.<br />Preview in seconds.</h2>
-            <p className="section-lead">A .zip of your source is enough. Conversion takes about ten seconds, and the preview is free.</p>
+            <p className="section-lead">A .zip of your source is enough. Conversion takes about ten seconds. No account needed.</p>
           </div>
           <div>
-            {subscribed && <div className="toast">You're on Pro: every download is unlocked.</div>}
             <Uploader />
           </div>
         </div>
@@ -142,34 +134,6 @@ export default async function Home({ searchParams }) {
         </div>
       </section>
 
-      <section className="container section" id="pricing">
-        <div className="section-split">
-          <div className="section-head">
-            <div className="eyebrow">Pricing</div>
-            <h2 className="h2">Preview is free.<br />Pay when it works.</h2>
-          </div>
-          <p className="aside-lead">No sign-up. No subscription needed for a single project.</p>
-        </div>
-        <div className="pricing">
-          <div className="plan">
-            <div className="plan-name">Preview</div>
-            <div className="plan-price">$0</div>
-            <div className="muted small">Try any project</div>
-            <ul><li>Unlimited uploads</li><li>Live in-browser preview</li><li>Conversion report</li><li>First lines of every file</li></ul>
-            <a href="#upload" className="btn btn-secondary btn-block">Upload project</a>
-          </div>
-          <div className="plan">
-            <div className="plan-name">{PRICES.oneOff.label}</div>
-            <div className="plan-price">{PRICES.oneOff.display}</div>
-            <div className="muted small">One-time, per project</div>
-            <div className="plan-hint">Or Pro: $36 for every project, cancel anytime</div>
-            <ul><li>Full source code</li><li>Expo project .zip</li><li>Yours forever</li></ul>
-            <a href="#upload" className="btn btn-primary btn-block">Upload, then unlock</a>
-          </div>
-          <ProPlan />
-        </div>
-      </section>
-
       <section className="container section" id="faq">
         <div className="section-split">
           <div className="section-head">
@@ -185,10 +149,10 @@ export default async function Home({ searchParams }) {
       <section className="band">
         <div className="container band-inner">
           <div>
-            <h2 className="h2">Ship the mobile app you already built.</h2>
-            <p>Upload a React project and see it running as React Native in seconds.</p>
+            <h2 className="h2">Help us finish it.</h2>
+            <p>Reactive is open source. Send a project that breaks, pick an issue or write a transform.</p>
           </div>
-          <a href="#upload" className="btn btn-primary btn-lg">Convert your project</a>
+          <a href={`${REPO_URL}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noreferrer" className="btn btn-primary btn-lg">Contribute on GitHub</a>
         </div>
       </section>
     </main>

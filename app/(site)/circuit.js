@@ -1,4 +1,4 @@
-// Animated circuit shared by the hero and the sign-in screen: signals along wires, travelling pixels, blinking junctions.
+// Animated circuit: signals along wires, travelling pixels, blinking junctions.
 const WIRES = [
   ['w1', 'M0 20 H600'],
   ['w2', 'M60 20 V180 H300 V560'],
@@ -16,7 +16,7 @@ const RUNNERS = [
   ['w1', 9, 4, '#cfd1cc', 6],
 ];
 
-// lite: fewer wires and runners (sign-in screen).
+// lite: fewer wires and runners.
 const LITE = new Set(['w2', 'w4', 'w7']);
 
 export default function Circuit({ className = 'circuit', lite = false }) {

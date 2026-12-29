@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 // "⋯" next to the project title: rename, download, phone preview, delete.
-export default function ProjectMenu({ id, name, unlocked, onRename }) {
+export default function ProjectMenu({ id, name, ready, onRename }) {
   const ref = useRef(null);
   const [error, setError] = useState('');
   useEffect(() => {
@@ -23,7 +23,7 @@ export default function ProjectMenu({ id, name, unlocked, onRename }) {
   }
   async function remove() {
     shut();
-    if (!window.confirm(`Delete “${name}”? Its files, preview and AI edit history are removed for good.`)) return;
+    if (!window.confirm(`Delete “${name}”? Its files and preview are removed for good.`)) return;
     const res = await fetch(`/api/jobs/${id}`, { method: 'DELETE' });
     if (res.ok) return window.location.assign('/dashboard');
     setError((await res.json()).error || 'Could not delete');
@@ -38,7 +38,7 @@ export default function ProjectMenu({ id, name, unlocked, onRename }) {
         </summary>
         <div className="project-menu-pop" role="menu">
           <button type="button" role="menuitem" onClick={rename}>Rename</button>
-          {unlocked && <a role="menuitem" href={`/api/jobs/${id}/download`}>Download .zip</a>}
+          {ready && <a role="menuitem" href={`/api/jobs/${id}/download`}>Download .zip</a>}
           <button type="button" role="menuitem" onClick={phone}>Open on phone</button>
           <a role="menuitem" href="/dashboard#new">Convert another project</a>
           <button type="button" role="menuitem" className="danger" onClick={remove}>Delete project</button>

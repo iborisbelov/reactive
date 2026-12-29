@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 
 // Host split in production: marketing pages on SITE_HOST (reactive.to), the product on APP_HOST
 // (app.reactive.to). Unset locally, where everything is served from one origin.
-const APP_PATHS = /^\/(login|dashboard|billing|settings|account|job)(\/|$)/;
+const APP_PATHS = /^\/(dashboard|job)(\/|$)/;
 
 export function proxy(req) {
   const APP_HOST = process.env.APP_HOST, SITE_HOST = process.env.SITE_HOST;

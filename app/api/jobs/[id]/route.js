@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { db, getJob, jobDir, canDownload, hasActiveSubscription } from '@/lib/db.mjs';
+import { db, getJob, jobDir, isMine } from '@/lib/db.mjs';
 import { getOwner } from '@/lib/web/owner.mjs';
 import { publicEnv } from '@/lib/pipeline.mjs';
 
@@ -11,13 +11,11 @@ export async function GET(_req, { params }) {
   let tree = [];
   try { tree = JSON.parse(fs.readFileSync(`${jobDir(id)}/tree.json`, 'utf8')); } catch {}
   const report = job.report ? JSON.parse(job.report) : null;
-  const mine = !!owner && job.owner === owner;
+  const mine = isMine(job, owner);
   return Response.json({
     id: job.id, filename: job.filename, status: job.status, error: job.error,
     report: report && { converted: report.converted.length, copied: report.copied.length, warnings: report.warnings, notes: report.notes || [], entry: report.entry, pageBg: report.pageBg || null },
     tree,
-    unlocked: canDownload(job, owner),
-    subscribed: owner ? hasActiveSubscription(owner) : false,
     mine,
     // Next.js projects: the app talks to the project's own server (server/ folder) at this address.
     server: report?.server && mine ? { ...report.server, url: publicEnv(`${jobDir(id)}/output`).EXPO_PUBLIC_API_URL || '' } : null,

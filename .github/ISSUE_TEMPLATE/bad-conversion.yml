@@ -1,0 +1,30 @@
+name: Bad conversion
+description: A project or a piece of code that Reactive converts wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: input
+    attributes:
+      label: React code
+      description: The smallest piece that shows the problem, or a link to a public repository.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What you got
+      description: The converted code, the error or a screenshot.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it goes wrong
+      options:
+        - Conversion fails
+        - Browser preview
+        - Expo Go or a device build

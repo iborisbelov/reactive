@@ -6,10 +6,10 @@ const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
 
 export const metadata = {
   metadataBase: new URL(SITE),
-  title: { default: 'Reactive — #1 AI Converter: React to React Native', template: '%s · Reactive' },
+  title: { default: 'Reactive — open-source React to React Native converter', template: '%s · Reactive' },
   description: DESCRIPTION,
   applicationName: NAME,
-  keywords: ['React to React Native', 'convert React to React Native', 'React Native converter', 'Expo', 'web to mobile app', 'Lovable to React Native', 'Vite to React Native', 'AI app editor'],
+  keywords: ['React to React Native', 'convert React to React Native', 'React Native converter', 'Expo', 'web to mobile app', 'Lovable to React Native', 'Vite to React Native', 'open source'],
   authors: [{ name: '612 Agency Inc.' }],
   creator: '612 Agency Inc.',
   alternates: { canonical: '/' },

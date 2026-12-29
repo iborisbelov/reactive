@@ -5,7 +5,7 @@ import { useState } from 'react';
 export default function PhonePreview({ id, rev }) {
   const [state, setState] = useState({ status: 'idle' });
   const [forRev, setForRev] = useState(rev);
-  if (forRev !== rev && state.status === 'ready') { setForRev(rev); setState({ status: 'idle' }); } // an AI edit changed the app
+  if (forRev !== rev && state.status === 'ready') { setForRev(rev); setState({ status: 'idle' }); } // the preview was rebuilt
 
   async function open() {
     setState({ status: 'loading' });

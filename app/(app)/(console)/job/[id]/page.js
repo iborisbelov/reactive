@@ -3,8 +3,7 @@ import { siteUrl } from '@/lib/web/urls.mjs';
 
 export const metadata = { title: 'Your conversion' };
 
-export default async function JobPage({ params, searchParams }) {
+export default async function JobPage({ params }) {
   const { id } = await params;
-  const { paid } = await searchParams;
-  return <div className="page page-wide"><JobView id={id} justPaid={!!paid} siteHref={siteUrl()} /></div>;
+  return <div className="page page-wide"><JobView id={id} siteHref={siteUrl()} /></div>;
 }

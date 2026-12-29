@@ -1,0 +1,16 @@
+name: Support something new
+description: A library, framework or CSS feature Reactive should convert
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should be converted
+      description: Name it and show a short example of the React code.
+    validations:
+      required: true
+  - type: textarea
+    id: native
+    attributes:
+      label: What it should become in React Native
+      description: If you know a good native equivalent, name it.

@@ -6,10 +6,10 @@ export default function Cookies() {
     <LegalPage eyebrow="Legal" title="Cookie Policy">
       <p>reactive.to uses only cookies that are strictly necessary to run the Service. We don't use advertising or analytics cookies, so there is no cookie banner.</p>
       <table className="legal-table"><thead><tr><th>Name</th><th>Purpose</th><th>Lifetime</th></tr></thead><tbody>
-        <tr><td><code>rid</code></td><td>Keeps your projects, purchases and signed-in account together in this browser.</td><td>1 year</td></tr>
-        <tr><td><code>g_state</code></td><td>Protects “Continue with Google” against forged sign-in requests.</td><td>10 minutes</td></tr>
+        <tr><td><code>rid</code></td><td>Connects your projects to this browser.</td><td>1 year</td></tr>
+        <tr><td><code>side</code></td><td>Remembers whether the dashboard sidebar is collapsed.</td><td>1 year</td></tr>
       </tbody></table>
-      <p>Stripe sets its own cookies on the checkout page to prevent fraud; see Stripe's privacy policy. You can delete cookies in your browser at any time; you will then be signed out.</p>
+      <p>You can delete cookies in your browser at any time. Your projects will then no longer open from this browser, so download them first.</p>
     </LegalPage>
   );
 }

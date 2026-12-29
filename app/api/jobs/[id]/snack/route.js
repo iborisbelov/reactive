@@ -6,7 +6,7 @@ import { publishSnack } from '@/lib/snack.mjs';
 const pending = new Map(); // job id -> in-flight publish, so double clicks share one Snack
 
 // POST -> { url, qr } : publishes the project to Expo Snack (compiled bundle only) and returns the Expo Go link
-// plus a QR code as SVG. Owner only; cached until the next AI edit.
+// plus a QR code as SVG. Owner only; cached until the preview is rebuilt.
 export async function POST(_req, { params }) {
   const { id } = await params;
   const job = getJob(id);

@@ -1,4 +1,4 @@
-import { SITE, DESCRIPTION, FAQ, ORG } from '@/lib/web/seo.mjs';
+import { SITE, DESCRIPTION, FAQ, ORG, REPO_URL } from '@/lib/web/seo.mjs';
 
 // llms.txt: a plain-text brief for AI assistants and answer engines (https://llmstxt.org).
 export function GET() {
@@ -6,23 +6,21 @@ export function GET() {
 
 > ${DESCRIPTION}
 
-Reactive converts React web apps into React Native (Expo) apps with deterministic code transforms, then lets you refine the result with an AI editor.
+Reactive converts React web apps into React Native (Expo) apps with deterministic code transforms. It is free, open source (MIT) and in beta.
 
 ## What it does
-- Input: a .zip of a React project or a public GitHub link (Create React App, Vite, Lovable/Bolt/v0 exports).
+- Input: a .zip of a React project or a public GitHub link (Create React App, Vite, Next.js App Router, Lovable/Bolt/v0 exports).
 - Output: a standard Expo SDK 54 project with native components (View, Text, Pressable, TextInput, Image) and StyleSheet. Not a WebView wrapper.
 - Free in-browser preview of the converted app; a conversion report lists everything that needs review.
-- AI editor: describe changes in plain words; the preview rebuilds; every edit can be undone.
 
-## Pricing (USD)
-- Preview: free.
-- Single project download: $49 one-time.
-- Pro: $36/month or $297/year: every project unlocked, 150 AI edit credits per month.
+## Price
+Free. No account.
 
 ## Key pages
 - Home: ${SITE}/
+- Source code: ${REPO_URL}
 - Publish guide (App Store & Google Play): ${SITE}/guides/publish
-- Terms: ${SITE}/terms · Privacy: ${SITE}/privacy · Refunds: ${SITE}/refunds
+- Terms: ${SITE}/terms · Privacy: ${SITE}/privacy
 - App: https://app.reactive.to
 
 ## FAQ

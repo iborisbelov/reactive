@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import PlanButton from '@/app/plan-button';
-import EditPanel from './edit-panel';
+import { REPO_URL } from '@/lib/web/seo.mjs';
 import PhonePreview from './phone-preview';
 import DevicePreview from './device-preview';
 import ServerCard from './server-card';
@@ -24,13 +23,13 @@ const STATUS = {
   failed: ['err', 'Failed'],
 };
 
-export default function JobView({ id, justPaid, siteHref = '' }) {
+export default function JobView({ id, siteHref = '' }) {
   const [job, setJob] = useState(null);
-  const [tab, setTab] = useState('edit');
+  const [tab, setTab] = useState('code');
   const [file, setFile] = useState(null);
   const [code, setCode] = useState(null);
   const [previewHtml, setPreviewHtml] = useState(null);
-  const [rev, setRev] = useState(0); // bumps after an AI edit or undo: reload preview, tree and code
+  const [rev, setRev] = useState(0); // bumps when the server address changes: reload preview, tree and code
   const [step, setStep] = useState(-1); // -1: no walkthrough (job was already done when the page opened)
 
   // Start the walkthrough only for a job that is still converting when the page opens.
@@ -61,7 +60,7 @@ export default function JobView({ id, justPaid, siteHref = '' }) {
       const data = await res.json();
       if (!alive) return;
       setJob(data);
-      if (!data.mine) setTab('report'); // someone else's project: no AI edit or code
+      if (!data.mine) setTab('report'); // someone else's project: no code
       if (data.status === 'queued' || data.status === 'processing') timer = setTimeout(load, 1200);
     };
     load();
@@ -73,10 +72,10 @@ export default function JobView({ id, justPaid, siteHref = '' }) {
   }, [job, file]);
 
   useEffect(() => {
-    if (!file) return;
+    if (!file || !job?.mine) return;
     setCode(null);
     fetch(`/api/jobs/${id}/file?path=${encodeURIComponent(file)}`, { cache: 'no-store' }).then(r => r.json()).then(setCode);
-  }, [id, file, job?.unlocked, rev]);
+  }, [id, file, job?.mine, rev]);
 
   if (!job) return <div className="processing"><div className="spinner" /></div>;
   if (job.error === 'Not found') return <div className="processing"><h2>Project not found</h2><a className="btn btn-secondary" href="/">Upload a project</a></div>;
@@ -95,17 +94,13 @@ export default function JobView({ id, justPaid, siteHref = '' }) {
           <div className="muted small">React → React Native (Expo)</div>
         </div>
         <div className="job-actions">
-          {job.mine && job.status === 'ready' && !walking && (job.unlocked
-            ? <a className="btn btn-primary btn-lg" href={`/api/jobs/${id}/download`}>↓ Download Expo project</a>
-            : <PlanButton plan="oneOff" jobId={id} className="btn btn-primary btn-lg">Unlock download · $49</PlanButton>)}
+          {job.mine && job.status === 'ready' && !walking && <a className="btn btn-primary btn-lg" href={`/api/jobs/${id}/download`}>↓ Download Expo project</a>}
           {job.mine && job.status !== 'processing' && (
-            <ProjectMenu id={id} name={job.filename.replace(/\.zip$/i, '')} unlocked={job.unlocked}
+            <ProjectMenu id={id} name={job.filename.replace(/\.zip$/i, '')} ready={job.status === 'ready'}
               onRename={n => setJob(j => ({ ...j, filename: n }))} />
           )}
         </div>
       </div>
-
-      {justPaid && job.unlocked && <div className="toast">Payment received. Your project is unlocked.</div>}
 
       {busy && (
         <div className="card convert-steps">
@@ -129,7 +124,10 @@ export default function JobView({ id, justPaid, siteHref = '' }) {
       {job.status === 'failed' && (
         <div className="card card-body">
           <div className="error" style={{ marginTop: 0 }}>{job.error}</div>
-          <a className="btn btn-secondary" style={{ marginTop: 16 }} href="/">Try another archive</a>
+          <div className="failed-actions">
+            <a className="btn btn-secondary" href="/dashboard#new">Try another project</a>
+            <a className="btn-link" href={`${REPO_URL}/issues/new/choose`} target="_blank" rel="noreferrer">Report on GitHub</a>
+          </div>
         </div>
       )}
 
@@ -153,7 +151,7 @@ export default function JobView({ id, justPaid, siteHref = '' }) {
               <div className="card shared-card">
                 <span className="label">Shared preview</span>
                 <b>This app was converted from React to React Native with Reactive.</b>
-                <p className="muted">Try it in the live preview. Convert your own React app the same way: free preview, no sign-up needed.</p>
+                <p className="muted">Try it in the live preview. Convert your own React app the same way: free, no sign-up.</p>
                 <a className="btn btn-primary" href={`${siteHref}/#upload`}>Convert your own app</a>
               </div>
             )}
@@ -161,29 +159,18 @@ export default function JobView({ id, justPaid, siteHref = '' }) {
             <div className="card">
               <div className="card-head">
                 {job.mine ? <div className="tabs">
-                  <button className={`tab${tab === 'edit' ? ' active' : ''}`} onClick={() => setTab('edit')}>AI edit</button>
                   <button className={`tab${tab === 'code' ? ' active' : ''}`} onClick={() => setTab('code')}>Code</button>
                   <button className={`tab${tab === 'report' ? ' active' : ''}`} onClick={() => setTab('report')}>Report</button>
                 </div> : <b>Conversion report</b>}
-                {job.mine && <span className="muted small">{job.unlocked ? 'Full access' : 'Preview: first 12 lines'}</span>}
               </div>
 
-              {tab === 'edit' ? (
-                <EditPanel id={id} onChanged={() => setRev(r => r + 1)} />
-              ) : tab === 'code' ? (
+              {tab === 'code' ? (
                 <div className="code-wrap">
                   <div className="files">
                     {job.tree.map(p => <button key={p} className={`file${p === file ? ' active' : ''}`} onClick={() => setFile(p)} title={p}>{p}</button>)}
                   </div>
                   <div className="code">
                     <pre>{code ? code.content : ' '}</pre>
-                    {code?.truncated && (
-                      <div className="locked">
-                        <b>{code.totalLines - 12} more lines</b>
-                        <div className="muted small" style={{ margin: '4px 0 14px' }}>Unlock to see and download the full project.</div>
-                        <PlanButton plan="oneOff" jobId={id} className="btn btn-primary">Unlock for $49</PlanButton>
-                      </div>
-                    )}
                   </div>
                 </div>
               ) : (
@@ -201,11 +188,11 @@ export default function JobView({ id, justPaid, siteHref = '' }) {
               )}
             </div>
 
-            {job.mine && !job.unlocked && (
+            {job.mine && (
               <div className="card paybox">
-                <b>Converting several apps?</b>
-                <span className="muted small">Pro unlocks every project you convert: $36/month or $297/year.</span>
-                <PlanButton plan="pro" jobId={id} className="btn btn-secondary">Go Pro</PlanButton>
+                <b>Something converted wrong?</b>
+                <span className="muted small">Reactive is in beta. Open an issue with the piece of code that broke, so it can be fixed for everyone.</span>
+                <a className="btn btn-secondary" href={`${REPO_URL}/issues/new/choose`} target="_blank" rel="noreferrer">Report on GitHub</a>
               </div>
             )}
           </div>

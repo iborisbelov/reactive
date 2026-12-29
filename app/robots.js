@@ -6,7 +6,7 @@ export default async function robots() {
   const host = (await headers()).get('host') || '';
   if (host.startsWith('app.')) return { rules: { userAgent: '*', disallow: '/' } };
   return {
-    rules: [{ userAgent: '*', allow: '/', disallow: ['/api/', '/job/', '/dashboard', '/billing', '/settings', '/login'] }],
+    rules: [{ userAgent: '*', allow: '/', disallow: ['/api/', '/job/', '/dashboard'] }],
     sitemap: `${SITE}/sitemap.xml`,
     host: SITE,
   };

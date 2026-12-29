@@ -68,7 +68,7 @@ export default function Uploader() {
         <div className="steps-mini">
           <div><b>1 · Upload</b>source .zip</div>
           <div><b>2 · Convert</b>~10 seconds</div>
-          <div><b>3 · Preview</b>free</div>
+          <div><b>3 · Download</b>free</div>
         </div>
       </div>
     </div>
